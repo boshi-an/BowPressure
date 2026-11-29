@@ -79,6 +79,50 @@ class GuiTests(unittest.TestCase):
         self.assertEqual(len(r.chart()['series']['H']), 1)
         self.assertEqual(r.chart()['epoch'], 1)
 
+    def test_orientation_follows_imu_and_resets_with_epoch(self):
+        r = Recorder()
+        self.assertIsNone(r.orientation_state()['quaternion'])
+        self.assertTrue(r.orientation_state()['stale'])
+        for i in range(100):
+            stamp = 1_000_000 + i * 10_000
+            r.sample(dict(record_type='IMU', epoch=0, sample_mcu_us=stamp,
+                          mcu_read_us_unwrapped=stamp, sensor_us_unwrapped=stamp,
+                          imu_time_segment=0, ax_g=1, ay_g=0, az_g=0,
+                          gx_dps=0, gy_dps=0, gz_dps=0))
+        pose = r.orientation_state()
+        self.assertFalse(pose['stale'])
+        w, x, y, z = pose['quaternion']
+        self.assertAlmostEqual(2 * (x*z - w*y), -1)  # Specific force points opposite viewer +Z.
+        self.assertAlmostEqual(1 - 2 * (x*x + z*z), 1)  # Bow tip projects toward screen left.
+        r.preview_arrival['ACC'] -= 2
+        self.assertTrue(r.orientation_state()['stale'])
+        r.sample(dict(record_type='ADC', epoch=1, sample_mcu_us=1000,
+                      mcu_read_us_unwrapped=1000, channel='H', diff_mV=1))
+        new_pose = r.orientation_state()
+        self.assertIsNone(new_pose['quaternion'])
+        self.assertTrue(new_pose['stale'])
+        self.assertEqual(new_pose['generation'], pose['generation'] + 1)
+
+    def test_reset_orientation_preserves_recording_preview(self):
+        r = Recorder()
+        r.state = 'recording'
+        for i in range(80):
+            stamp = 1_000_000 + i * 5_000
+            r.sample(dict(record_type='IMU', epoch=0, sample_mcu_us=stamp,
+                          mcu_read_us_unwrapped=stamp, sensor_us_unwrapped=stamp,
+                          imu_time_segment=0, ax_g=0, ay_g=0, az_g=-1,
+                          gx_dps=0, gy_dps=0, gz_dps=90, recording=True))
+        before = r.orientation_state()
+        self.assertEqual(set(before), {'quaternion', 'stale', 'generation'})
+        self.assertIsNotNone(before['quaternion'])
+        chart = r.chart()
+        r.reset_orientation()
+        reset = r.orientation_state()
+        self.assertIsNone(reset['quaternion'])
+        self.assertEqual(reset['generation'], before['generation'] + 1)
+        self.assertEqual(r.chart(), chart)
+        self.assertEqual(r.control(), 'recording')
+
     def test_preview_then_record_without_reopening_serial(self):
         class Port:
             in_waiting = 32

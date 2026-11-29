@@ -366,20 +366,23 @@ def main(argv=None, control=None, report=print, on_sample=None, output_provider=
             if args.output:
                 from run_output import RunOutput
                 writer = handle = outputs.enter_context(RunOutput(args.output))
-                report(f'分项CSV保存到：{args.output.resolve()}；结束时生成 merged.csv（LTC时间映射）')
+                report(f'Saving separate CSV files in {args.output.resolve()}. '
+                       'The recorder will create merged.csv with LTC time mapping when recording stops.')
             if args.csv:
                 args.csv.parent.mkdir(parents=True, exist_ok=True)
                 handle = outputs.enter_context(args.csv.open('x', newline='', encoding='utf-8'))
                 writer = csv.DictWriter(handle, fieldnames=CSV_FIELDS)
                 writer.writeheader()
-                report(f'全部数据保存到：{args.csv.resolve()}')
+                report(f'Saving all data to {args.csv.resolve()}')
             stack.callback(save_raw_capture)
             port = stack.enter_context(open_transport(args.port, args.baud, args.transport))
             report(f'# TRANSPORT {port.transport_name}')
             stack.callback(lambda: report_rx(final=True))
             rx = stack.enter_context(SerialReceiver(port, raw_capture=raw_capture if args.output else None))
             if args.diagnostics:
-                report(f'读取 {args.port} {args.baud} 8N1；IMU{imu_rate_hz}Hz High Resolution，H/F目标各1000SPS；无电脑端滤波。')
+                report(f'Reading {args.port} at {args.baud} baud (8N1). '
+                       f'IMU high-resolution mode at {imu_rate_hz} Hz. H and F target 1000 samples/s each. '
+                       'Host filtering is disabled.')
             while args.duration is None or time.monotonic() - started < args.duration:
                 action = control() if control else 'recording'
                 if action == 'stopping':
@@ -392,7 +395,7 @@ def main(argv=None, control=None, report=print, on_sample=None, output_provider=
                         if raw_capture is not None:
                             raw_directory = Path(destination)
                             rx.set_raw_capture(raw_capture)
-                        report(f'开始保存到：{destination}')
+                        report(f'Started saving to {destination}')
                 saving = action not in ('paused', 'previewing')
                 try:
                     generation, chunk = rx.get()
@@ -503,20 +506,20 @@ def main(argv=None, control=None, report=print, on_sample=None, output_provider=
                         for key in stale:
                             rates[key] = 0.0
                         if stale:
-                            report('数据超时（超过1秒未收到新样本）：' + ', '.join(stale))
+                            report('No new samples for over 1 second on ' + ', '.join(stale))
                         if health and now - started > 3 and 'imu_diag' not in latest and not no_diag_warned:
-                            report('未收到FIFO诊断包：请确认已烧录最新 build/v3.hex；仅更新Python不会更新MCU。')
+                            report('No FIFO diagnostics received. Check that the MCU is running the current build/v3.hex.')
                             no_diag_warned = True
-                        report('速率(MCU时间) ' + ' '.join(f'{k}={v:.1f}Hz' for k,v in rates.items()) +
-                              f' CRC错误={decoder.crc_errors} seq_err={tracking.seq_errors} dt_err={tracking.timing_errors}' +
-                              f" TX丢帧={health.get('tx_drops', '?')} ADC错过时隙={health.get('missed_slots', '?')}" +
-                              f" 最大发起延迟={health.get('max_late_us', '?')}us 故障={health.get('faults', '?')} 存活={health.get('alive', '?')}" +
-                              f' ADC故障帧={adc_faults} 饱和={saturated}')
+                        report('Sample rates (MCU time) ' + ' '.join(f'{k}={v:.1f}Hz' for k,v in rates.items()) +
+                              f' crc_errors={decoder.crc_errors} seq_err={tracking.seq_errors} dt_err={tracking.timing_errors}' +
+                              f" tx_drops={health.get('tx_drops', '?')} missed_slots={health.get('missed_slots', '?')}" +
+                              f" max_late_us={health.get('max_late_us', '?')} faults={health.get('faults', '?')} alive={health.get('alive', '?')}" +
+                              f' adc_fault_frames={adc_faults} saturated={saturated}')
                         if 'imu_diag' in latest:
                             diag = latest['imu_diag']
-                            report(f"IMU诊断 STATUS=0x{diag['imu_status']:02X} FIFO={diag['fifo_count']}帧 "
-                                  f"峰值={diag['peak_count']} INT1={diag['int1_pin']} IRQ={diag['irq_count']} "
-                                  f"读取次数={diag['poll_count']} 最后读取={diag['observed_us']}us")
+                            report(f"IMU diagnostics STATUS=0x{diag['imu_status']:02X} FIFO={diag['fifo_count']} frames "
+                                  f"peak={diag['peak_count']} INT1={diag['int1_pin']} IRQ={diag['irq_count']} "
+                                  f"polls={diag['poll_count']} last_read_us={diag['observed_us']}")
                     # Never present a held last sample as fresh sensor data.
                     shown = dict(latest)
                     for key, names in (('I', ('a', 'w')), ('H', ('H',)), ('F', ('F',))):
@@ -538,17 +541,18 @@ def main(argv=None, control=None, report=print, on_sample=None, output_provider=
     except BrokenPipeError:
         raise  # Handled by cli(); do not print another message to a closed pipe.
     except (OSError, serial.SerialException) as exc:
-        report(f'错误：{exc}')
+        report(f'Error: {exc}')
         return 1
     if args.ltc_csv:
         from export_ltc import export
         args.ltc_csv.parent.mkdir(parents=True, exist_ok=True)
         count, synced = export(args.csv, args.ltc_csv)
-        report(f'LTC精简CSV：{args.ltc_csv.resolve()}；{synced}/{count}行已映射，其余时间留空')
+        report(f'Saved compact LTC CSV to {args.ltc_csv.resolve()}. '
+               f'Mapped {synced}/{count} rows and left timing blank for the remaining rows.')
     if args.diagnostics:
-        report(f'结束：总帧数={tracking.total}；当前epoch速率={tracking.rates()}；'
-              f'CRC错误={decoder.crc_errors} 序号异常={tracking.seq_errors} IMU间隔异常={tracking.timing_errors} '
-              f'无效载荷={invalid} ADC故障帧={adc_faults} 饱和={saturated}；最后状态={health}')
+        report(f'Capture finished. Total frames={tracking.total} current_epoch_rates={tracking.rates()} '
+              f'crc_errors={decoder.crc_errors} seq_err={tracking.seq_errors} dt_err={tracking.timing_errors} '
+              f'invalid_payloads={invalid} adc_fault_frames={adc_faults} saturated={saturated} last_status={health}')
     return 0
 
 

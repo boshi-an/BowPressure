@@ -5,6 +5,7 @@ from collections import deque
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+from math import isfinite
 from pathlib import Path
 import secrets
 import subprocess
@@ -13,6 +14,7 @@ import threading
 import time
 import webbrowser
 from serial.tools import list_ports
+from orientation import BowOrientation
 from read import main as record
 from serial_transport import TRANSPORTS
 
@@ -25,7 +27,7 @@ EVENT_PREFIXES = {
     'boot_reset': ('# V3_DEBUG ',),
     'mcu_debug': ('# MCU DEBUG ',),
     'raw_capture': ('# RAW ',),
-    'serial_error': ('错误：', '录制失败：'),
+    'serial_error': ('Error:', 'Recorder failed:'),
 }
 
 
@@ -49,6 +51,8 @@ class Recorder:
         self.preview_origin = None
         self.preview = {k: deque(maxlen=500) for k in ('ACC', 'GYRO', 'H', 'F')}
         self.preview_arrival = {}
+        self.orientation = BowOrientation()
+        self.orientation_generation = 0
 
     def report(self, *args, **kwargs):
         line = ' '.join(map(str, args))
@@ -76,6 +80,7 @@ class Recorder:
             if epoch != self.preview_epoch:
                 for points in self.preview.values(): points.clear()
                 self.preview_arrival.clear()
+                self.reset_orientation()
                 self.recorded.clear()
                 self.was_recording = False
                 self.preview_epoch, self.preview_origin = epoch, stamp
@@ -88,9 +93,14 @@ class Recorder:
                     self.recorded.append([t, t])
             self.was_recording = recording
             bucket = int(t*50)
+            if row['record_type'] == 'IMU':
+                self.orientation.update(row.get('sensor_us_unwrapped', stamp),
+                                        groups['ACC'], groups['GYRO'],
+                                        segment=row.get('imu_time_segment'))
+            arrival = time.monotonic()
             for name, values in groups.items():
                 points = self.preview[name]
-                self.preview_arrival[name] = time.monotonic()
+                self.preview_arrival[name] = arrival
                 if points and points[-1][0] == bucket:
                     p = points[-1]
                     p[2] = [min(a,b) for a,b in zip(p[2], values)]
@@ -106,34 +116,47 @@ class Recorder:
                         series={k: [[p[1], p[2][:], p[3][:], p[4][:]] for p in v] for k,v in self.preview.items()},
                         stale={k: now-self.preview_arrival.get(k, now-10)>1 for k in self.preview})
 
+    def orientation_state(self):
+        with self.lock:
+            arrival = self.preview_arrival.get('ACC')
+            return dict(quaternion=self.orientation.viewer_quaternion,
+                        generation=self.orientation_generation,
+                        stale=arrival is None or time.monotonic() - arrival > 1)
+
+    def reset_orientation(self):
+        with self.lock:
+            self.orientation.reset()
+            self.orientation_generation += 1
+
     def start(self, port, directory, name, baud, preview_only=False, preserve=False):
         with self.lock:
             promoting = self.state == 'previewing' and not preview_only
             if self.thread and self.thread.is_alive() and not promoting:
-                raise ValueError('已有录制正在运行或正在生成 merged.csv')
+                raise ValueError('A recording is active or merged.csv is being generated.')
             if port not in {p.device for p in list_ports.comports()}:
-                raise ValueError('串口不存在，请刷新串口列表')
+                raise ValueError('Serial port unavailable. Refresh the device list.')
             output = None
             if not preview_only:
                 if not name or name in ('.', '..') or '/' in name or '\\' in name:
-                    raise ValueError('录制名称应为单个文件夹名称')
+                    raise ValueError('Enter a single folder name for the recording.')
                 parent = Path(directory).expanduser().resolve()
                 if not parent.is_dir():
-                    raise ValueError('请选择已存在的保存目录')
+                    raise ValueError('Select an existing output folder.')
                 output = parent/name
                 if output.exists():
-                    raise ValueError('录制目录已存在，请使用新的名称')
+                    raise ValueError('That recording folder already exists. Enter a new name.')
             baud = int(baud)
             if baud not in SUPPORTED_BAUD_RATES:
-                raise ValueError('请选择支持的波特率')
+                raise ValueError('Select a supported baud rate.')
             if promoting:
                 if self.connection != (port, baud):
-                    raise ValueError('请先关闭预览，再切换串口或波特率')
+                    raise ValueError('Close the preview before changing the port or baud rate.')
                 self.output = str(output)
                 self.state = 'recording'
-                self.report('开始录制；保留当前串口连接，不补写此前预览数据')
+                self.report('Recording started on the current serial connection. Only new samples are saved.')
                 return
             self.connection = (port, baud)
+            self.reset_orientation()
             if not preserve:
                 self.logs.clear()
                 self.events.clear()
@@ -153,13 +176,16 @@ class Recorder:
         try:
             code = record(args, control=self.control, report=self.report, on_sample=self.sample, output_provider=lambda: self.output)
         except BaseException as exc:
-            self.report(f'录制失败：{exc}')
+            self.report(f'Recorder failed: {exc}')
         finally:
             with self.lock:
                 was_capture = bool(self.output)
                 if was_capture: self.last_output = self.output
                 self.state = ('finished' if was_capture else 'idle') if code == 0 else 'error'
-                self.report(('录制结束，merged.csv 已生成；继续预览' if was_capture else '已关闭预览') if code == 0 else '请检查日志；已保存的原始CSV可用于重新导出')
+                if code == 0:
+                    self.report('Recording saved. merged.csv is ready.' if was_capture else 'Preview closed.')
+                else:
+                    self.report('Check the log. Saved CSV files can be used to regenerate merged.csv.')
                 self.was_recording = False
                 if code == 0 and was_capture and not self.shutting_down:
                     port, baud = self.connection
@@ -170,11 +196,11 @@ class Recorder:
         baud = int(baud)
         with self.lock:
             if self.state in ('recording', 'paused', 'stopping'):
-                raise ValueError('录制或保存期间不能切换串口设置')
+                raise ValueError('Serial settings are locked while recording or saving.')
             if port not in {p.device for p in list_ports.comports()}:
-                raise ValueError('串口不存在，请刷新设备列表')
+                raise ValueError('Serial port unavailable. Refresh the device list.')
             if baud not in SUPPORTED_BAUD_RATES:
-                raise ValueError('请选择支持的波特率')
+                raise ValueError('Select a supported baud rate.')
             if self.state == 'previewing' and self.connection == (port, baud):
                 return
             worker = self.thread
@@ -184,7 +210,7 @@ class Recorder:
         if worker and worker.is_alive():
             worker.join(timeout=5)
             if worker.is_alive():
-                raise ValueError('旧串口尚未关闭，请稍后重试')
+                raise ValueError('The previous serial connection is still closing. Try again shortly.')
         self.start(port, '', '', baud, preview_only=True)
 
     def transition(self, action):
@@ -192,17 +218,17 @@ class Recorder:
             allowed = {'pause': ('recording', 'paused'), 'resume': ('paused', 'recording')}
             if action == 'stop':
                 if self.state not in ('recording', 'paused', 'previewing'):
-                    raise ValueError('当前没有可以停止的录制')
+                    raise ValueError('There is no active recording or preview to stop.')
                 self.state = 'stopping'
-                self.report('正在结束录制并生成 merged.csv，请稍候…' if self.output else '正在关闭预览…')
+                self.report('Saving the recording and generating merged.csv…' if self.output else 'Closing preview…')
             elif action in allowed:
                 old, new = allowed[action]
                 if self.state != old:
-                    raise ValueError('当前状态不允许此操作')
+                    raise ValueError('This action is unavailable in the current recorder state.')
                 self.state = new
-                self.report('已暂停写入；串口继续读取' if action == 'pause' else '已继续录制')
+                self.report('Saving paused. Serial preview continues.' if action == 'pause' else 'Recording resumed.')
             else:
-                raise ValueError('未知操作')
+                raise ValueError('Unknown recorder action.')
 
     def snapshot(self):
         with self.lock:
@@ -213,17 +239,17 @@ class Recorder:
 
 def choose_directory():
     if sys.platform != 'darwin':
-        raise ValueError('此系统请在网页中手动填写保存目录的绝对路径')
+        raise ValueError('Enter the absolute path of the output folder in the browser.')
     # No user-provided text is interpolated into AppleScript.
     result = subprocess.run(['osascript', '-e',
-        'POSIX path of (choose folder with prompt "选择录制保存目录")'],
+        'POSIX path of (choose folder with prompt "Choose a folder for recordings")'],
         capture_output=True, text=True, timeout=120)
     if result.returncode:
-        raise ValueError('已取消目录选择，或系统未允许弹出选择窗口；也可手动填写路径')
+        raise ValueError('Folder picker canceled or unavailable. You can enter the path manually.')
     return result.stdout.strip()
 
 
-def make_handler(recorder, token):
+def make_handler(recorder, token, bow_length_m=None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args): pass
 
@@ -245,14 +271,20 @@ def make_handler(recorder, token):
         def do_GET(self):
             if not self.valid_host():
                 self.respond({'error': 'Invalid host'}, 403); return
-            if self.path == '/':
-                html = Path(__file__).with_name('recorder.html').read_text().replace('__TOKEN__', token)
+            if self.path in ('/', '/bow_view.js'):
+                page = self.path == '/'
+                asset = Path(__file__).with_name('recorder.html' if page else 'bow_view.js')
+                body = asset.read_text(encoding='utf-8')
+                if page:
+                    body = body.replace('__TOKEN__', token).replace(
+                        '__BOW_LENGTH_M__', json.dumps(bow_length_m))
                 self.send_response(200)
-                self.send_header('Content-Type', 'text/html; charset=utf-8')
+                self.send_header('Content-Type', 'text/html; charset=utf-8' if page else
+                                 'text/javascript; charset=utf-8')
                 self.send_header('Cache-Control', 'no-store')
                 self.send_header('X-Frame-Options', 'DENY')
                 self.end_headers()
-                self.wfile.write(html.encode())
+                self.wfile.write(body.encode())
                 return
             if not self.valid_host() or not self.authorized():
                 self.respond({'error': 'Unauthorized'}, 403); return
@@ -260,6 +292,8 @@ def make_handler(recorder, token):
                 self.respond(recorder.snapshot())
             elif self.path == '/api/chart':
                 self.respond(recorder.chart())
+            elif self.path == '/api/orientation':
+                self.respond(recorder.orientation_state())
             elif self.path == '/api/config':
                 parent = ROOT/'out'
                 parent.mkdir(exist_ok=True)
@@ -273,7 +307,7 @@ def make_handler(recorder, token):
                 self.respond({'error': 'Unauthorized'}, 403); return
             try:
                 length = int(self.headers.get('Content-Length', '0'))
-                if not 0 <= length <= 8192: raise ValueError('请求过大')
+                if not 0 <= length <= 8192: raise ValueError('Request body too large.')
                 data = json.loads(self.rfile.read(length) or b'{}')
                 if self.path == '/api/preview':
                     recorder.start(data['port'], '', '', data['baud'], preview_only=True)
@@ -286,6 +320,9 @@ def make_handler(recorder, token):
                     self.respond(recorder.snapshot())
                 elif self.path == '/api/choose':
                     self.respond({'directory': choose_directory()})
+                elif self.path == '/api/orientation/reset':
+                    recorder.reset_orientation()
+                    self.respond(recorder.orientation_state())
                 elif self.path in ('/api/pause', '/api/resume', '/api/stop'):
                     recorder.transition(self.path.rsplit('/', 1)[1])
                     self.respond(recorder.snapshot())
@@ -304,11 +341,17 @@ def main():
                    help='also save a bounded copy of the serial input for each recording')
     p.add_argument('--transport', choices=TRANSPORTS, default='auto',
                    help='receive transport for the selected recorder port')
+    p.add_argument('--bow-length-m', type=float,
+                   help='usable bow-hair length in metres for the orientation viewer (default 0.61)')
     args = p.parse_args()
+    if args.bow_length_m is not None and (not isfinite(args.bow_length_m) or args.bow_length_m <= 0):
+        p.error('--bow-length-m must be a positive finite length')
     recorder = Recorder(raw_capture=args.raw_capture, transport=args.transport)
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(recorder, secrets.token_hex(32)))
+    handler = make_handler(recorder, secrets.token_hex(32), args.bow_length_m)
+    server = ThreadingHTTPServer(('127.0.0.1', args.port), handler)
     url = f'http://127.0.0.1:{server.server_port}/'
-    print(f'录制控制台：{url}\n请用网页中的“结束录制”保存结果；关闭网页不会自动停止录制。', flush=True)
+    print(f'Recorder: {url}\nUse "Stop and save" in the browser to save your recording. '
+          'Recording continues if you close the page.', flush=True)
     if not args.no_browser: webbrowser.open(url)
     try:
         server.serve_forever(poll_interval=.2)
