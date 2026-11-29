@@ -1,14 +1,19 @@
-"""Read-only SH force gauge protocol from manuals/Modbus_RTU规约_SH_通信协议.pdf."""
+"""Read-only force gauge protocols for the HP-50 and RS PRO 111-3689."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 import math
+import re
 import struct
 import time
 
 
-# PDF page 7: N, kN, gf, kgf, tf, lbf, klbf. Use standard gravity.
+DEFAULT_FORCE_GAUGE = "hp50"
+RS_PRO_1113689 = "rspro-1113689"
+FORCE_GAUGES = (DEFAULT_FORCE_GAUGE, RS_PRO_1113689)
+
+# SH Modbus manual, p. 7. Use standard gravity for the force units.
 UNITS = {
     0: ("N", 1.0),
     1: ("kN", 1000.0),
@@ -17,6 +22,17 @@ UNITS = {
     4: ("tf", 9806.65),
     5: ("lbf", 4.4482216152605),
     6: ("klbf", 4448.2216152605),
+}
+
+# RS PRO 111-3689 manual, section 11. The serial lead uses STX and CR framing.
+_RS_PRO_FRAME_BYTES = 16
+_RS_PRO_FRAME = re.compile(rb"\x0241(5[5-9])([01])([0-3])([0-9]{8})\r")
+_RS_PRO_UNITS = {
+    55: UNITS[3],
+    56: UNITS[5],
+    57: UNITS[2],
+    58: ("ozf", UNITS[5][1] / 16),
+    59: UNITS[0],
 }
 
 
@@ -66,7 +82,7 @@ class ForceSample:
     unit_code: int
     unit: str
     newtons: float
-    request_monotonic_s: float
+    request_monotonic_s: float | None
     response_monotonic_s: float
     response_unix_s: float
     request_hex: str
@@ -74,7 +90,16 @@ class ForceSample:
 
     @property
     def midpoint(self) -> float:
+        """Pair by the request midpoint for Modbus or receipt for a stream."""
+        if self.request_monotonic_s is None:
+            return self.response_monotonic_s
         return (self.request_monotonic_s + self.response_monotonic_s) / 2
+
+    @property
+    def roundtrip_ms(self) -> float | None:
+        if self.request_monotonic_s is None:
+            return None
+        return (self.response_monotonic_s - self.request_monotonic_s) * 1000
 
 
 class ForceGauge:
@@ -137,3 +162,43 @@ class ForceGauge:
                                unix, self.request.hex(), frame.hex())
         finally:
             self._last_end = time.monotonic()
+
+
+class RSProGauge:
+    """Read a fresh 9600 8N1 display frame from an unsolicited stream."""
+
+    def __init__(self, port, timeout: float = 1.0):
+        self.port = port
+        self.timeout = timeout
+
+    def read(self) -> ForceSample:
+        # Drop readings accumulated during prompts, settling, or rate limiting.
+        # A partial frame still in flight cannot match without its STX byte.
+        self.port.reset_input_buffer()
+        deadline = time.monotonic() + self.timeout
+        old_timeout = self.port.timeout
+        pending = bytearray()
+        try:
+            while (remaining := deadline - time.monotonic()) > 0:
+                self.port.timeout = remaining
+                data = self.port.read(min(self.port.in_waiting or 1, 256))
+                if not data:
+                    continue
+                ended, unix = time.monotonic(), time.time()
+                pending.extend(data)
+                match = None
+                for match in _RS_PRO_FRAME.finditer(pending):
+                    pass  # Use the newest complete frame if serial reads are batched.
+                if match is not None:
+                    code, sign, decimals, digits = match.groups()
+                    unit_code = int(code)
+                    unit, scale = _RS_PRO_UNITS[unit_code]
+                    value = int(digits) / 10 ** int(decimals)
+                    if sign == b"1":
+                        value = -value
+                    return ForceSample(value, unit_code, unit, value * scale, None, ended,
+                                       unix, "", match[0].hex())
+                del pending[:-(_RS_PRO_FRAME_BYTES - 1)]
+        finally:
+            self.port.timeout = old_timeout
+        raise TimeoutError("No valid RS PRO 111-3689 frame; check the cable, port, and normal measurement mode")

@@ -232,7 +232,9 @@ for additional wiring and troubleshooting details.
 ## Bow calibration with an external force sensor
 
 The Tsinghua calibration setup uses an **Aidebao HP-50** external force gauge,
-purchased from JD.com. Connect it and the bow to separate serial adapters.
+purchased from JD.com. The calibration scripts support it by default. Add
+`--force-gauge rspro-1113689` to `calibrate.py` or `monitor_force.py` for the
+**RS PRO 111-3689**. Connect the gauge and bow to separate serial adapters.
 
 Run the following commands from the **BowPressure root directory**. If currently
 in `Bow-v2/firmware/`, run `cd ../..` first. Stop the recording console with Ctrl+C
@@ -256,20 +258,26 @@ Connect each sensor to its own serial port:
 | Device | Serial settings |
 | --- | --- |
 | Bow-v2 with Board-v3 and Firmware-v3 | 3,000,000 baud, 8N1 |
-| External force gauge | Modbus RTU, 9600 baud, 8N1, address 1 |
+| Aidebao HP-50 | Modbus RTU, 9600 baud, 8N1, address 1 |
+| RS PRO 111-3689 | Read-only stream, 9600 baud, 8N1, DTR asserted by the reader |
 
-See [Bow-v2 hardware and firmware](Bow-v2/README.md) for board designs, wiring,
-and firmware setup. Set the force gauge to live/track mode and zero it while unloaded.
+Set the HP-50 to live/track mode. Set the RS PRO to normal measurement, FAST,
+and newtons (N). Zero the gauge while unloaded. For the RS PRO, use the
+UPCB-02 cable with a USB-to-RS232 adapter, or the USB-01 cable with a driver that
+exposes a serial port. [RS PRO instruction manual](https://docs.rs-online.com/ebc3/A700000007226729.pdf)
+
 Replace the example port names below with your device paths.
+See [Bow-v2 hardware and firmware](Bow-v2/README.md) for bow wiring and setup.
 
 ### Monitor external force
 
 ```sh
-python monitor_force.py --port /dev/cu.FORCE_ADAPTER
+python monitor_force.py --port /dev/cu.FORCE_ADAPTER --force-gauge rspro-1113689
 ```
 
-Displays timestamped force in newtons at up to 10 Hz. Press Ctrl+C to stop.
-Close the monitor before using the same port for calibration.
+The monitor displays timestamped force in newtons. The RS PRO controls its
+stream cadence. Omit `--force-gauge` to monitor an HP-50.
+Press Ctrl+C to close the monitor before calibrating on the same port.
 
 ### Collect calibration data
 
@@ -289,15 +297,16 @@ python calibrate.py \
    while keeping the contact position fixed.
 4. Repeat for all ten positions. Check the printed force range at each position.
 
-Each position records 100 pairs at up to 10 Hz. Adjust these with
-`--samples-per-position`, `--poll-hz`, and `--settle-s`.
+Each position records 100 pairs by default. Use `--samples-per-position` and
+`--settle-s` to change the collection. `--poll-hz` caps the pairing rate.
+With the RS PRO, the stream also limits the rate.
 For a 0.61 m bow, positions run from 30.5 to 579.5 mm from the frog.
 
 The CSV contains position, full-bridge counts and millivolts, external force in
 newtons, timestamps, and raw packets. The companion JSON records settings and
-run status. Samples are paired using host receipt times. Type `q` at a prompt
-or press Ctrl+C to stop; collected data stays saved. Use a fresh output filename
-for each run.
+run status. The RS PRO pairs readings using host receipt times and leaves the
+force request and round-trip fields blank. Type `q` at a prompt or press Ctrl+C
+to stop and retain collected data. Use a fresh output filename for each run.
 
 ### Plot recorded points
 
@@ -337,7 +346,7 @@ Use `--bow-units raw24` for ADC counts, `--output` for the fit JSON path, and
 ### References and tests
 
 - [Bow-v2 hardware and firmware](Bow-v2/README.md)
-- [Force gauge protocol](manuals/Modbus_RTU规约_SH_通信协议.pdf)
+- [Aidebao HP-50 Modbus protocol](manuals/Modbus_RTU规约_SH_通信协议.pdf)
 
 Run calibration tests from the repository root:
 
