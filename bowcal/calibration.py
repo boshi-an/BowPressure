@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 import csv
 from datetime import datetime, timezone
 import json
@@ -13,7 +13,7 @@ import sys
 import time
 
 from .bow import BowStream
-from .force import ForceGauge
+from .force import DEFAULT_FORCE_GAUGE, FORCE_GAUGES, RS_PRO_1113689, ForceGauge, RSProGauge
 
 
 POSITIONS = tuple((5 + 10 * i) / 100 for i in range(10))
@@ -47,7 +47,9 @@ class Recording:
             "distance_fractions": POSITIONS,
             "positions_completed": [],
             "pairs_recorded": 0,
-            "pairing": "Nearest bow host receipt to force request/response midpoint",
+            "pairing": ("Nearest bow host receipt to force frame receipt"
+                        if settings.get("force_gauge") == RS_PRO_1113689 else
+                        "Nearest bow host receipt to force request/response midpoint"),
         }
         self._stack = ExitStack()
 
@@ -104,7 +106,7 @@ class Recording:
 
 
 def run_sequence(bow, gauge, recording: Recording, args, *, prompt=input, report=print):
-    """At each position, prompt, settle, then record N freshly queried pairs."""
+    """At each position, prompt, settle, then record N fresh force/bow pairs."""
     previous_bow = None
     try:
         for position_index, fraction in enumerate(POSITIONS, start=1):
@@ -127,8 +129,8 @@ def run_sequence(bow, gauge, recording: Recording, args, *, prompt=input, report
             for sample_index in range(1, args.samples_per_position + 1):
                 cycle_started = time.monotonic()
                 force = gauge.read()
-                roundtrip_ms = (force.response_monotonic_s - force.request_monotonic_s) * 1000
-                if roundtrip_ms > args.max_roundtrip_ms:
+                roundtrip_ms = force.roundtrip_ms
+                if roundtrip_ms is not None and roundtrip_ms > args.max_roundtrip_ms:
                     raise TimeoutError(
                         f"Force roundtrip {roundtrip_ms:.1f} ms exceeds {args.max_roundtrip_ms:g} ms"
                     )
@@ -196,21 +198,38 @@ def positive_int(text: str) -> int:
     return value
 
 
+def force_address(gauge, baud, address):
+    if gauge == RS_PRO_1113689:
+        if baud != 9600:
+            raise ValueError("RS PRO 111-3689 uses 9600 baud")
+        if address is not None:
+            raise ValueError("--force-address applies to the HP-50 only")
+        return None
+    if address is None:
+        return 1
+    if not 1 <= address <= 255:
+        raise ValueError("--force-address must be 1..255")
+    return address
+
+
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list-ports", action="store_true", help="list serial ports and exit")
     parser.add_argument("--bow-port", help="Bow-v2/v3 USB-TTL serial port")
-    parser.add_argument("--force-port", help="SH Modbus force gauge serial port")
+    parser.add_argument("--force-port", help="force gauge serial port")
+    parser.add_argument("--force-gauge", choices=FORCE_GAUGES, default=DEFAULT_FORCE_GAUGE,
+                        help="external gauge model (default: hp50)")
     parser.add_argument("--bow-baud", type=positive_int, default=3000000)
     parser.add_argument("--force-baud", type=positive_int, default=9600)
-    parser.add_argument("--force-address", type=int, default=1)
+    parser.add_argument("--force-address", type=int, help="HP-50 Modbus address (default: 1)")
     parser.add_argument("--samples-per-position", type=positive_int, default=100)
     parser.add_argument("--poll-hz", type=positive_float, default=10.0,
-                        help="maximum force polling rate (default: 10)")
+                        help="maximum pair rate (default: 10)")
     parser.add_argument("--settle-s", type=nonnegative_float, default=1.0)
     parser.add_argument("--timeout", type=positive_float, default=1.0)
     parser.add_argument("--max-skew-ms", type=positive_float, default=50.0)
-    parser.add_argument("--max-roundtrip-ms", type=positive_float, default=250.0)
+    parser.add_argument("--max-roundtrip-ms", type=positive_float, default=250.0,
+                        help="maximum HP-50 Modbus round-trip time")
     parser.add_argument("--bow-length-m", type=positive_float,
                         help="usable frog-to-tip length; adds physical distances to prompts/CSV")
     parser.add_argument("--avdd", type=positive_float, default=3.3,
@@ -225,8 +244,10 @@ def parse_args(argv=None):
         parser.error("--bow-port and --force-port are required")
     if Path(args.bow_port).resolve() == Path(args.force_port).resolve():
         parser.error("bow and force sensor must use different serial ports")
-    if not 1 <= args.force_address <= 255:
-        parser.error("--force-address must be 1..255")
+    try:
+        args.force_address = force_address(args.force_gauge, args.force_baud, args.force_address)
+    except ValueError as exc:
+        parser.error(str(exc))
     if not 2.7 <= args.avdd <= 3.6:
         parser.error("--avdd must be 2.7..3.6 V, matching Bow-v2/v3")
     if args.output.suffix.lower() != ".csv":
@@ -234,15 +255,26 @@ def parse_args(argv=None):
     return args
 
 
-def open_serial(serial_module, name, baud, timeout):
-    # Set control lines before opening to avoid toggling connected hardware.
+def open_serial(serial_module, name, baud, timeout, *, dtr=False):
+    # Set the intended control-line state before opening.
     port = serial_module.Serial(port=None, baudrate=baud, bytesize=8, parity="N",
                                 stopbits=1, timeout=0.05, write_timeout=timeout,
                                 xonxoff=False, rtscts=False, dsrdtr=False)
-    port.dtr = port.rts = False
+    port.dtr, port.rts = dtr, False
     port.port = name
     port.open()
     return port
+
+
+@contextmanager
+def open_force_gauge(serial_module, name, gauge, baud, address, timeout):
+    is_rs_pro = gauge == RS_PRO_1113689
+    # The RS PRO serial lead uses DTR. Keep the original HP-50 signals unchanged.
+    with open_serial(serial_module, name, baud, timeout, dtr=is_rs_pro) as port:
+        if is_rs_pro:
+            yield RSProGauge(port, timeout)
+        else:
+            yield ForceGauge(port, address, timeout)
 
 
 def main(argv=None) -> int:
@@ -263,11 +295,12 @@ def main(argv=None) -> int:
         with Recording(args.output, settings) as recording:
             with ExitStack() as stack:
                 bow_port = stack.enter_context(open_serial(serial, args.bow_port, args.bow_baud, args.timeout))
-                force_port = stack.enter_context(open_serial(serial, args.force_port, args.force_baud, args.timeout))
+                gauge = stack.enter_context(open_force_gauge(serial, args.force_port, args.force_gauge,
+                                                             args.force_baud, args.force_address, args.timeout))
                 bow = stack.enter_context(BowStream(bow_port))
-                gauge = ForceGauge(force_port, args.force_address, args.timeout)
                 print(f"Saving pairs to {args.output.resolve()}")
-                print("Use live/track mode on the force gauge, zero it unloaded, and keep bow tension fixed.")
+                mode = "normal measurement mode" if args.force_gauge == RS_PRO_1113689 else "live/track mode"
+                print(f"Use {mode} on the force gauge, zero it unloaded, and keep bow tension fixed.")
                 print("Positions are fractions of usable bow length: 0 = frog, 1 = tip.")
                 now = time.monotonic()
                 bow.nearest(now, since=now, max_skew=args.timeout, timeout=args.timeout)
