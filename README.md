@@ -46,9 +46,9 @@ For the Tsinghua hardware, use the supplied Waveshare mini ST-LINK/V2 and J3 cab
 for board power, and J3 to the ST-LINK adapter for programming. Connect both
 adapters to the computer and keep both cables connected throughout programming.
 
-Open STM32CubeProgrammer, select ST-LINK and SWD, connect, and program the
-matching HEX file. Verify the download, then reset the MCU. Reset is also possible
-by briefly connecting NRST to GND and releasing it, or by cycling power.
+Build the matching HEX file, then open STM32CubeProgrammer, select ST-LINK and
+SWD, connect, and program it. Verify the download, then reset the MCU. To reset
+manually, briefly connect NRST to GND and release it, or cycle power.
 
 | Hardware | Make target | HEX file, relative to `Bow-v2/firmware/` |
 | --- | --- | --- |
@@ -65,8 +65,8 @@ The nominal IMU rate is 3200 Hz, with each ADC bridge sampled at 1000 samples/s.
 Firmware-v3 uses batched IMU FIFO DMA and schedules LTC ahead of IMU work when
 the ADC deadline permits. The default serial speed is **3,000,000 baud, 8N1**.
 
-To rebuild the selected target, install Make and `arm-none-eabi-gcc`, then run
-the corresponding `make` command from `Bow-v2/firmware/`.
+To build the selected target, install Make and `arm-none-eabi-gcc`. From
+`Bow-v2/firmware/`, run `make` followed by the target name, for example `make v3`.
 
 ## Recording console and host scripts
 
@@ -83,40 +83,37 @@ cd Bow-v2/firmware
 python host/recorder_gui.py
 ```
 
-The requirements install the direct USB dependencies on macOS.
-The service opens a local webpage and automatically starts previewing the
-preferred USB serial device. Use the URL printed in the terminal if the browser
-does not open. `--no-browser` suppresses automatic browser opening;
-`--port 8080` selects the HTTP server port, not the serial device.
+The requirements install the direct USB dependencies on macOS. The local
+webpage automatically previews the preferred USB serial device. To open the
+page manually, use `--no-browser` and follow the URL printed in the terminal.
+`--port 8080` sets the local HTTP port.
 
 ### Direct FTDI USB on macOS
 
-The console and command-line recorder automatically use direct USB for FT232R
-adapters with USB ID `0403:6001` at 3,000,000 or 1,500,000 baud on macOS. Select
-the adapter's usual serial device path. The recorder uses that selection to
-identify the adapter by its USB serial number. The serial backend handles other
-adapters, baud rates, and operating systems. The GUI launcher, command-line recorder, and raw
-capture accept `--transport serial` to select the serial backend explicitly or
-`--transport ftdi-usb` to require direct USB on a supported adapter.
+On macOS, select the adapter's usual serial device. The recorder uses direct
+USB automatically for FT232R adapters (`0403:6001`) at 3,000,000 or 1,500,000
+baud. Other setups use the serial backend. The console, command-line recorder,
+and raw capture tool accept `--transport serial` or `--transport ftdi-usb` to
+select the transport explicitly.
 
-An oscilloscope capture recovered all 141 packets missing from a synchronized
-Mac recording at the adapter's UART input. In a separate controlled test through
-Apple's virtual serial port, the FT232R reported a receive FIFO overrun 105.6 ms
-after the application paused reading. The direct reader keeps sixteen 4 KiB USB
-receive requests submitted so transfers can continue during a brief host pause.
-With the same FT232R and USB hub, a 139 ms pause and a separate 10-minute run
-finished with zero packet gaps, CRC errors, or UART overruns.
+We use direct USB because brief host stalls caused receive overruns through the
+macOS serial driver. The direct reader keeps 128 reads of 512 bytes queued so
+data arrives in smaller batches while brief stalls can be buffered.
 
 ### Preview and recording
 
 1. Select the serial device and baud rate while previewing. The default is
    3,000,000 baud; this selection does not reconfigure the MCU.
 2. Choose a parent output directory and a new recording folder name.
-3. Start recording. Earlier preview data is not saved.
-4. Pause to stop saving while continuing to preview; resume to save new data.
-   Paused intervals are not filled in later.
-5. End recording to finish the files and generate `merged.csv`. Preview resumes
-   automatically afterward.
+3. Click **Start recording** to begin saving.
+4. Click **Pause** to suspend saving while preview continues. **Resume** saves
+   new samples from that point.
+5. Click **Stop and save** to generate `merged.csv` and return to preview.
+
+The live bow view rotates around the frog, where the IMU is mounted. Hold the
+bow still briefly at startup or after **Reset View** to set the reference. The
+tip starts left and the view's +Z axis points down along gravity. Use
+`--bow-length-m` to set the usable hair length (default 0.61 m).
 
 Four plot rows display ACC and GYRO with three axes each, followed by half-bridge
 H and full-bridge F in millivolts. Gray background marks recorded intervals.
@@ -162,8 +159,7 @@ the event/byte counters increase, and packet decoding resynchronizes at the gap.
 The receiver continues draining the device. This queue protects against consumer
 processing stalls, but cannot recover bytes lost in the adapter or driver.
 Stop/pause decisions apply when packets are processed; with a backlog, displayed
-samples lag reception. A nonempty final queue records unread backlog at shutdown,
-not an overflow. No firmware update is required.
+samples lag reception. A nonempty final queue records unread backlog at shutdown.
 
 ### Saved data and time mapping
 
@@ -343,6 +339,10 @@ Use `--bow-units raw24` for ADC counts, `--output` for the fit JSON path, and
 - [Bow-v2 hardware and firmware](Bow-v2/README.md)
 - [Force gauge protocol](manuals/Modbus_RTU规约_SH_通信协议.pdf)
 
+Run calibration tests from the repository root:
+
 ```sh
 python -m unittest discover -s tests -v
 ```
+
+Run `make test` from `Bow-v2/firmware/` for recorder and firmware checks.

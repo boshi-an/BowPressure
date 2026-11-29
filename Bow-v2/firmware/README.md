@@ -128,9 +128,11 @@ and interrupt jitter require measurement before claiming absolute accuracy.
 
 ## Host receive queue
 
-`SerialReceiver` is the sole serial reader. It reads up to 4096 bytes per call
-and queues immutable chunks under a condition lock, with a 1,048,576-byte payload
-limit. Python object overhead and the in-flight chunk are additional memory.
+`SerialReceiver` queues immutable chunks under a condition lock, with a
+1,048,576-byte payload limit. The serial backend reads up to 4096 bytes per call.
+The direct FTDI USB backend queues 512-byte transfers and can return several
+completed transfers in one chunk. Python object overhead and the in-flight
+chunk are additional memory.
 The consumer retains decoding, CSV writing, clock mapping, and GUI callbacks.
 On overflow the newest chunk is dropped without blocking reception; a generation
 marker ensures the decoder clears a partial packet before crossing a loss.
