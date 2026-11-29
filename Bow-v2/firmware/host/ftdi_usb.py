@@ -20,8 +20,9 @@ _LINE_ERRORS = (
 FTDI_STATUS_FIELDS = tuple(name for _, name in _LINE_ERRORS)
 
 _PACKET_BYTES = 64
-_TRANSFER_BYTES = 4096
-_TRANSFER_COUNT = 16
+# Complete smaller reads sooner while keeping 64 KiB of USB reads queued.
+_TRANSFER_BYTES = 512
+_TRANSFER_COUNT = 128
 _READ_TIMEOUT = .05
 
 

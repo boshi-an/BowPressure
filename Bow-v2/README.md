@@ -70,7 +70,7 @@ make       # Build the four standard 3 Mbaud firmware targets.
 make test  # Run the firmware project's automated checks.
 ```
 
-Outputs are written to [firmware/build/](firmware/build/). Further implementation
+Outputs are written to `firmware/build/`. Further implementation
 and protocol details are in the [firmware reference](firmware/README.md).
 
 ## Diagnostic interpretation
