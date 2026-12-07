@@ -1,0 +1,52 @@
+技术来源，访问/下载于 2026-11-05
+
+1. Nordic nRF52840 产品规格与 QIAA 参考设计
+   https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/ref_circuitry.html
+   https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/pin.html
+   https://www.nordicsemi.com/Products/nRF52840/Download
+   nrf52840-qiaa-reference-layout-1_2.zip 为官方参考包。
+   nrf52840_qiaa_var6_schematic.pdf: VDD 供电 / LDO / 无 USB。
+   nrf52840_qiaa_var7_schematic.pdf: 四元件射频匹配。v5 只移用其 RF 网络。
+   PDF 和 Gerber 保留原版权；不代表厂商验证过本项目。
+
+2. Texas Instruments TPS63030
+   https://www.ti.com/lit/ds/symlink/tps63030.pdf
+   TPS63030.pdf: 引脚表、0.5V 反馈、PS/SYNC、L/C 参数与 DSK0010A 封装。
+
+3. KYOCERA AVX 1001312
+   https://datasheets.kyocera-avx.com/ethertronics/AVX-E_1001312.pdf
+   https://www.kyocera-avx.com/download/antennas/GERBER/1001312-01_GERBERS.zip
+   使用 2.4GHz 的 1001312-01 结构，不使用 1001312-04 UWB 结构。
+
+4. Abracon 晶体
+   https://abracon.com/Resonators/ABM11W.pdf
+   https://abracon.com/Resonators/ABS07.pdf
+   Y1: ABM11W-32.0000MHZ-8-B1U-T3，8pF，±10ppm 初始、±10ppm 温稳，-20~70°C。
+   Y2: ABS07-32.768KHZ-9-1-T，9pF，±10ppm 室温；温漂需另外计入。
+   焊盘分别取 ABM11W p5、ABS07 p4 推荐图。
+
+5. Coilcraft 功率电感
+   https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/lps/lps3015/
+   https://www.coilcraft.com/getmedia/5d262731-85ef-4348-8ab4-1044b4fc3cb8/lps3015.pdf
+   L1=LPS3015-152MRC，1.5uH，Isat(10% drop)=2.2A（25°C）；PCB 须用厂家推荐焊盘。
+
+6. C&K / Littelfuse 开关
+   https://www.ckswitches.com/media/1422/js.pdf
+   JS102011SAQN，SPDT，公共端 2；使用 1-2 接通、2-3 断电（3悬空）。
+
+7. KiCad 官方封装库（本目录 .kicad_mod 原文件）
+   https://github.com/KiCad/kicad-footprints
+   Package_DFN_QFN.pretty/Nordic_AQFN-73-1EP_7x7mm_P0.5mm.kicad_mod
+   Button_Switch_SMD.pretty/SW_SPDT_CK-JS102011SAQN.kicad_mod
+   Connector_JST.pretty/JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal.kicad_mod
+   版权归 KiCad 库贡献者。项目使用的焊盘几何由这些文件转换；不是 KiCad 官方审查结果。
+   许可见 KiCad-LICENSE.md（CC BY-SA 4.0，含用于电路板设计的例外）。
+   转换未宣称保留全部钢网/阻焊/庭院/3D 元数据；PCB 发行前需复核。
+
+8. 本地基线
+   ../../v3.5.epro2 / PCB3
+   ../../../specs/ADS122S14_Datasheet_TI.pdf
+   ../../../specs/ICM-45686_Datasheet_TDK.pdf
+   ../../../specs/TPS7A20_Datasheet_TI.pdf
+   ../../../firmware/README.md
+   相对路径自本 sources 目录计算。

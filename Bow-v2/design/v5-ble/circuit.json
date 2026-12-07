@@ -1,0 +1,4995 @@
+{
+  "revision": "v5-ble schematic 0.1",
+  "status": "schematic_review_not_manufacturing_release",
+  "baseline": "v3.5.epro2 / PCB3",
+  "baseline_sha256": "b0ccee99273c39239bd5baeb639488c1b51aea2abf6f74f0035a7c9b0b677f5d",
+  "decisions": {
+    "ltc": "removed; BLE clock sync",
+    "sampling": "unchanged rate/resolution targets; firmware port required",
+    "battery": "protected 1S Li-ion / external charge",
+    "radio": "nRF52840 BLE2M / AVX1001312"
+  },
+  "parts": {
+    "U1": {
+      "value": "",
+      "model": "ADS122S14IRTER",
+      "supplier": "C53283827",
+      "footprint": "VQFN-16_L3.0-W3.0-P0.50-BL-EP1.7",
+      "pins": {
+        "17": {
+          "net": "GND",
+          "name": "EP"
+        },
+        "16": {
+          "net": "ADC_REFOUT",
+          "name": "REFOUT"
+        },
+        "15": {
+          "net": "3V3",
+          "name": "AVDD"
+        },
+        "14": {
+          "net": "GND",
+          "name": "GND"
+        },
+        "13": {
+          "net": "3V3",
+          "name": "DVDD"
+        },
+        "12": {
+          "net": "SPI_SCK",
+          "name": "SCLK"
+        },
+        "11": {
+          "net": "SPI_MOSI",
+          "name": "SDI"
+        },
+        "10": {
+          "net": "SPI_MISO",
+          "name": "SDO/DRDY#"
+        },
+        "9": {
+          "net": "ADC_CS",
+          "name": "CS#"
+        },
+        "8": {
+          "net": "ADC_DRDY",
+          "name": "AIN7/GPIO3/DRDY#/CLK"
+        },
+        "7": {
+          "net": "",
+          "name": "AIN6/GPIO2/FAULT#"
+        },
+        "6": {
+          "net": "",
+          "name": "AIN5/REFN/GPIO1"
+        },
+        "5": {
+          "net": "",
+          "name": "AIN4/REFP/GPIO0"
+        },
+        "4": {
+          "net": "F_ADC_N",
+          "name": "AIN3"
+        },
+        "3": {
+          "net": "F_ADC_P",
+          "name": "AIN2"
+        },
+        "2": {
+          "net": "H_ADC_P",
+          "name": "AIN1"
+        },
+        "1": {
+          "net": "H_ADC_N",
+          "name": "AIN0"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "ec520256a04fa05a",
+      "device_uuid": "d5642e6d8a1036fc",
+      "symbol_uuid": "10f568cbdd3e67bf"
+    },
+    "U2": {
+      "value": "",
+      "model": "ICM-45686",
+      "supplier": "C22459454",
+      "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+      "pins": {
+        "1": {
+          "net": "SPI_MISO",
+          "name": "AP_SDO/AP_AD0"
+        },
+        "2": {
+          "net": "",
+          "name": "RESV/AUX1_SDIO/AUX1_SDI/MAS_DA"
+        },
+        "3": {
+          "net": "",
+          "name": "RESV/AUX1_SCLK/MAS_CLK"
+        },
+        "4": {
+          "net": "IMU_DRDY",
+          "name": "INT1/INT"
+        },
+        "5": {
+          "net": "3V3",
+          "name": "VDDIO"
+        },
+        "6": {
+          "net": "GND",
+          "name": "GND"
+        },
+        "7": {
+          "net": "",
+          "name": "RESV"
+        },
+        "8": {
+          "net": "3V3",
+          "name": "VDD"
+        },
+        "9": {
+          "net": "",
+          "name": "INT2/FSYNC/CLKIN"
+        },
+        "10": {
+          "net": "",
+          "name": "RESV/AUX1_CS"
+        },
+        "11": {
+          "net": "",
+          "name": "RESV/AUX1_SDO"
+        },
+        "12": {
+          "net": "IMU_CS",
+          "name": "AP_CS"
+        },
+        "13": {
+          "net": "SPI_SCK",
+          "name": "AP_SCL/AP_SCLK"
+        },
+        "14": {
+          "net": "SPI_MOSI",
+          "name": "AP_SDA/AP_SDIO/AP_SDI"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "d9f70f6d91e0f018",
+      "device_uuid": "f28c041162853d44",
+      "symbol_uuid": "4fb255037bc1a321"
+    },
+    "U4": {
+      "value": "",
+      "model": "TPS7A2033PDBVR",
+      "supplier": "C2862740",
+      "footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "GND"
+        },
+        "3": {
+          "net": "3V6",
+          "name": "EN"
+        },
+        "1": {
+          "net": "3V6",
+          "name": "IN"
+        },
+        "4": {
+          "net": "",
+          "name": "NC"
+        },
+        "5": {
+          "net": "3V3",
+          "name": "OUT"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "93e868b4a20c8ae8",
+      "device_uuid": "83fd2432fadbd090",
+      "symbol_uuid": "f96662a6e0a9c55b"
+    },
+    "J2": {
+      "value": "",
+      "model": "排母 1*5P 2.54mm H5.7 直插",
+      "supplier": "C2894845",
+      "footprint": "HDR-TH_5P-P2.54-V-F-R1-C5-S2.54",
+      "pins": {
+        "3": {
+          "net": "H1",
+          "name": "3"
+        },
+        "4": {
+          "net": "F1",
+          "name": "4"
+        },
+        "5": {
+          "net": "F2",
+          "name": "5"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        },
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "c3cd6bb754ee2c5b",
+      "device_uuid": "e5f6796c781c2aa6",
+      "symbol_uuid": "c2eb82d05f8d0dfa"
+    },
+    "J3": {
+      "value": "",
+      "model": "SM05B-GHS-TB(LF)(SN)",
+      "supplier": "C189896",
+      "footprint": "CONN-SMD_5P-P1.25_SM05B-GHS-TB-LF-SN",
+      "pins": {
+        "7": {
+          "net": "",
+          "name": "7"
+        },
+        "6": {
+          "net": "",
+          "name": "6"
+        },
+        "5": {
+          "net": "SWDIO",
+          "name": "5"
+        },
+        "4": {
+          "net": "SWCLK",
+          "name": "4"
+        },
+        "3": {
+          "net": "NRST",
+          "name": "3"
+        },
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "e671eeaabb9da991",
+      "device_uuid": "447d7608e6aa7a5f",
+      "symbol_uuid": "31290dc1501f613a"
+    },
+    "LED1": {
+      "value": "",
+      "model": "GL0603UR01",
+      "supplier": "C51933292",
+      "footprint": "LED0603-FD",
+      "pins": {
+        "1": {
+          "net": "LED_A",
+          "name": "A"
+        },
+        "2": {
+          "net": "LED_STATUS_N",
+          "name": "C"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d16733d4aeb0117",
+      "device_uuid": "18d6162f4d7d7176",
+      "symbol_uuid": "14772f2144f6b162"
+    },
+    "D2": {
+      "value": "",
+      "model": "TPD1E10B06DYAR",
+      "supplier": "C3712135",
+      "footprint": "SOD-523_L1.2-W0.8-LS1.6-BI",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "VBAT_SW",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "Battery-input ESD only; not reverse-polarity or overcharge protection.",
+      "footprint_uuid": "1696b5cdc8aff229",
+      "device_uuid": "6a750f4d6c7c2b52",
+      "symbol_uuid": "c541d4778b0e1014"
+    },
+    "R1": {
+      "value": "1kΩ",
+      "model": "PTFR0805B1K00V9",
+      "supplier": "C19688529",
+      "footprint": "R0805",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "H_MID",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "c71d5fd9e581a30f",
+      "device_uuid": "de8d14d38c257054",
+      "symbol_uuid": "163a41d67a16e774"
+    },
+    "R2": {
+      "value": "1kΩ",
+      "model": "PTFR0805B1K00V9",
+      "supplier": "C19688529",
+      "footprint": "R0805",
+      "pins": {
+        "2": {
+          "net": "H_MID",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "c71d5fd9e581a30f",
+      "device_uuid": "bfb295f69e43453d",
+      "symbol_uuid": "7770f99c1ec26c1f"
+    },
+    "R3": {
+      "value": "100Ω",
+      "model": "FRC0402F1000TS",
+      "supplier": "C2906860",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "F_ADC_P",
+          "name": "2"
+        },
+        "1": {
+          "net": "F1",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "6709cc16e54637ca",
+      "symbol_uuid": "d32523e64c93fe11"
+    },
+    "R4": {
+      "value": "100Ω",
+      "model": "FRC0402F1000TS",
+      "supplier": "C2906860",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "F_ADC_N",
+          "name": "2"
+        },
+        "1": {
+          "net": "F2",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "cdc0cbbbf0aa35cd",
+      "symbol_uuid": "f8dee527ef877f6b"
+    },
+    "R5": {
+      "value": "100Ω",
+      "model": "FRC0402F1000TS",
+      "supplier": "C2906860",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "H_ADC_P",
+          "name": "2"
+        },
+        "1": {
+          "net": "H1",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "d499e3845b54e68f",
+      "symbol_uuid": "bf76ffa13c1eeb1c"
+    },
+    "R6": {
+      "value": "100Ω",
+      "model": "FRC0402F1000TS",
+      "supplier": "C2906860",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "H_ADC_N",
+          "name": "2"
+        },
+        "1": {
+          "net": "H_MID",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "948be9490f235c99",
+      "symbol_uuid": "a2af7b4fe85d3e12"
+    },
+    "R7": {
+      "value": "10kΩ",
+      "model": "FRC0402F1002TS",
+      "supplier": "C2906861",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "ADC_CS",
+          "name": "2"
+        },
+        "1": {
+          "net": "3V3",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "50acdba30e31f7d9",
+      "symbol_uuid": "62b853599b862c6e"
+    },
+    "R8": {
+      "value": "10kΩ",
+      "model": "FRC0402F1002TS",
+      "supplier": "C2906861",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "IMU_CS",
+          "name": "2"
+        },
+        "1": {
+          "net": "3V3",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "cefc7df4c82f770d",
+      "symbol_uuid": "80311daa2dfc3941"
+    },
+    "R11": {
+      "value": "10kΩ",
+      "model": "FRC0402F1002TS",
+      "supplier": "C2906861",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "NRST",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "b73f2914d4c26094",
+      "device_uuid": "edc759bf4a157908",
+      "symbol_uuid": "df26452b929009b6"
+    },
+    "R20": {
+      "value": "2.2kΩ",
+      "model": "FRC0402F2201TS",
+      "supplier": "C2906865",
+      "footprint": "R0402",
+      "pins": {
+        "2": {
+          "net": "LED_A",
+          "name": "2"
+        },
+        "1": {
+          "net": "3V3",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "9498d8cd9fde067f",
+      "device_uuid": "cd93d7c56315323c",
+      "symbol_uuid": "e5f9ddb207348aae"
+    },
+    "C1": {
+      "value": "10uF",
+      "model": "GRM155R61A106ME11D",
+      "supplier": "C408132",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "3V6",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "LDO input bypass on 3V6.",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "eefc2c73279413d2",
+      "symbol_uuid": "d29d9083eba23334"
+    },
+    "C2": {
+      "value": "10uF",
+      "model": "GRM155R61A106ME11D",
+      "supplier": "C408132",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "f5184dcb3a8aa388",
+      "symbol_uuid": "b710ae592e59d780"
+    },
+    "C3": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "Local nRF VDD bypass at AD23.",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "ffe4a10017dc510b",
+      "symbol_uuid": "a2f9227480b4842b"
+    },
+    "C4": {
+      "value": "10uF",
+      "model": "GRM155R61A106ME11D",
+      "supplier": "C408132",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "3V3",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "nRF VDD bulk at W1.",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "df0c26dc31de30bb",
+      "symbol_uuid": "60f7d70112f77293"
+    },
+    "C5": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "53dbe9f94cf0ae38",
+      "symbol_uuid": "2256902b0b03e2d7"
+    },
+    "C6": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "6d02b904bebf09cf",
+      "symbol_uuid": "70fbd22865863866"
+    },
+    "C8": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "ADC_REFOUT",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "22247c5adcb5b2c7",
+      "symbol_uuid": "a72bf90036db8b52"
+    },
+    "C9": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "819adcf05b650e74",
+      "symbol_uuid": "3f1dd62540465efb"
+    },
+    "C10": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "3V3",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "cf55ba87f581a388",
+      "symbol_uuid": "beeb6a59255a9787"
+    },
+    "C12": {
+      "value": "10nF",
+      "model": "GRM1555C1H103JE01D",
+      "supplier": "C22400107",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "F_ADC_P",
+          "name": "2"
+        },
+        "1": {
+          "net": "F_ADC_N",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "c864ead8295e48bb",
+      "symbol_uuid": "67d5272bc16874b9"
+    },
+    "C13": {
+      "value": "10nF",
+      "model": "GRM1555C1H103JE01D",
+      "supplier": "C22400107",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "H_ADC_P",
+          "name": "2"
+        },
+        "1": {
+          "net": "H_ADC_N",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "aea24166fde8ae41",
+      "symbol_uuid": "d92dd00b5e4cce9a"
+    },
+    "C14": {
+      "value": "1nF",
+      "model": "GRM1555C1H102JA01D",
+      "supplier": "C76947",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "F_ADC_P",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "a417878784835078",
+      "symbol_uuid": "5fe4918b797c63d5"
+    },
+    "C15": {
+      "value": "1nF",
+      "model": "GRM1555C1H102JA01D",
+      "supplier": "C76947",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "F_ADC_N",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "feeb685c2571d954",
+      "symbol_uuid": "f4d78a1afea94ad5"
+    },
+    "C16": {
+      "value": "1nF",
+      "model": "GRM1555C1H102JA01D",
+      "supplier": "C76947",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "H_ADC_P",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "8b1df7a0f4458b52",
+      "symbol_uuid": "c455c5e88a3f0f9f"
+    },
+    "C17": {
+      "value": "1nF",
+      "model": "GRM1555C1H102JA01D",
+      "supplier": "C76947",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "H_ADC_N",
+          "name": "2"
+        },
+        "1": {
+          "net": "GND",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "",
+      "footprint_uuid": "7d25ae6676d71c93",
+      "device_uuid": "e6d05b7927df2a74",
+      "symbol_uuid": "51cfc64c6ea4a2f4"
+    },
+    "C18": {
+      "value": "100nF",
+      "model": "CL05B104KO5NNNC",
+      "supplier": "C1525",
+      "footprint": "C0402",
+      "pins": {
+        "2": {
+          "net": "GND",
+          "name": "2"
+        },
+        "1": {
+          "net": "NRST",
+          "name": "1"
+        }
+      },
+      "origin": "v3.5 / PCB3",
+      "fit": true,
+      "notes": "nRF reset filter; enable P0.18 nRESET in UICR.",
+      "footprint_uuid": "bc8060311076619e",
+      "device_uuid": "48cab8405a819669",
+      "symbol_uuid": "802296a54edcc81d"
+    },
+    "J4": {
+      "model": "SM02B-GHS-TB(LF)(SN)",
+      "value": "",
+      "supplier": "",
+      "footprint": "JST_GH_SM02B_BATTERY",
+      "footprint_uuid": "3480581a22df477a",
+      "pins": {
+        "1": {
+          "name": "BAT+",
+          "net": "VBAT"
+        },
+        "2": {
+          "name": "BAT-",
+          "net": "GND"
+        },
+        "MP": {
+          "name": "MOUNT",
+          "net": ""
+        }
+      },
+      "fit": true,
+      "notes": "Protected 1S Li-ion, nominal 3.7 V, 4.2 V maximum. External charger only.",
+      "origin": "New v5 circuit",
+      "device_uuid": "1f2bcd64825a005f",
+      "symbol_uuid": "6c54f58a99bd2226"
+    },
+    "SW1": {
+      "model": "JS102011SAQN",
+      "value": "",
+      "supplier": "",
+      "footprint": "CK_JS102011SAQN_LOCAL",
+      "footprint_uuid": "bda9103d7cc37d5a",
+      "pins": {
+        "1": {
+          "name": "ON",
+          "net": "VBAT"
+        },
+        "2": {
+          "name": "COMMON",
+          "net": "VBAT_SW"
+        },
+        "3": {
+          "name": "OFF",
+          "net": ""
+        }
+      },
+      "fit": true,
+      "notes": "SPDT common pin 2. Pin 3 open. Metal mounting pads remain isolated.",
+      "origin": "New v5 circuit",
+      "device_uuid": "785dd8bd27275255",
+      "symbol_uuid": "2166b50ed3177279"
+    },
+    "U6": {
+      "model": "TPS63030DSKR",
+      "value": "",
+      "supplier": "",
+      "footprint": "TI_DSK0010A_WSON10_2.5x2.5",
+      "footprint_uuid": "c6446f40f5048a50",
+      "pins": {
+        "1": {
+          "name": "VOUT",
+          "net": "3V6"
+        },
+        "2": {
+          "name": "L2",
+          "net": "SW_L2"
+        },
+        "3": {
+          "name": "PGND",
+          "net": "GND"
+        },
+        "4": {
+          "name": "L1",
+          "net": "SW_L1"
+        },
+        "5": {
+          "name": "VIN",
+          "net": "VBAT_SW"
+        },
+        "6": {
+          "name": "EN",
+          "net": "VBAT_SW"
+        },
+        "7": {
+          "name": "PS/SYNC",
+          "net": "VBAT_SW"
+        },
+        "8": {
+          "name": "VINA",
+          "net": "VBAT_SW"
+        },
+        "9": {
+          "name": "GND",
+          "net": "GND"
+        },
+        "10": {
+          "name": "FB",
+          "net": "BUCK_FB"
+        },
+        "11": {
+          "name": "EP",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "PS/SYNC high: forced PWM. EP/PGND/GND common ground; compact switching loop.",
+      "origin": "New v5 circuit",
+      "device_uuid": "02d2b152c66cc055",
+      "symbol_uuid": "73e3553dc1d540f2"
+    },
+    "L1": {
+      "model": "LPS3015-152MRC",
+      "value": "1.5uH",
+      "supplier": "",
+      "footprint": "LPS3015_LOCAL",
+      "footprint_uuid": "29adaefc376ef783",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "SW_L1"
+        },
+        "2": {
+          "name": "2",
+          "net": "SW_L2"
+        }
+      },
+      "fit": true,
+      "notes": "Verify exact land pattern; Isat must exceed worst-case peak current including startup, target >=1.5 A.",
+      "origin": "New v5 circuit",
+      "device_uuid": "3537bda0cce7bd8e",
+      "symbol_uuid": "f531eaefcc49a07c"
+    },
+    "C30": {
+      "model": "SPEC 10uF 10V X7R",
+      "value": "10uF 10V X7R",
+      "supplier": "",
+      "footprint": "C0603_LOCAL",
+      "footprint_uuid": "65a0cc0c071005ae",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VBAT_SW"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Check DC-bias effective capacitance; C31+C32 >=10uF effective at 3.6 V.",
+      "origin": "New v5 circuit",
+      "device_uuid": "34e1eb16f1963b05",
+      "symbol_uuid": "d302f993a5515d2a"
+    },
+    "C31": {
+      "model": "SPEC 10uF 10V X7R",
+      "value": "10uF 10V X7R",
+      "supplier": "",
+      "footprint": "C0603_LOCAL",
+      "footprint_uuid": "65a0cc0c071005ae",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V6"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Check DC-bias effective capacitance; C31+C32 >=10uF effective at 3.6 V.",
+      "origin": "New v5 circuit",
+      "device_uuid": "733d70e1dd80c3b0",
+      "symbol_uuid": "53847d0616f92499"
+    },
+    "C32": {
+      "model": "SPEC 10uF 10V X7R",
+      "value": "10uF 10V X7R",
+      "supplier": "",
+      "footprint": "C0603_LOCAL",
+      "footprint_uuid": "65a0cc0c071005ae",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V6"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Check DC-bias effective capacitance; C31+C32 >=10uF effective at 3.6 V.",
+      "origin": "New v5 circuit",
+      "device_uuid": "da7e364bd4c5f2e1",
+      "symbol_uuid": "aacdc64f545b8d9e"
+    },
+    "C33": {
+      "model": "SPEC 100nF",
+      "value": "100nF",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VBAT_SW"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Place directly at U6 VINA pin 8.",
+      "origin": "New v5 circuit",
+      "device_uuid": "81519ba1f60d5168",
+      "symbol_uuid": "bf3f10b00285a060"
+    },
+    "R30": {
+      "model": "SPEC 620k 0.1%",
+      "value": "620k 0.1%",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V6"
+        },
+        "2": {
+          "name": "2",
+          "net": "BUCK_FB"
+        }
+      },
+      "fit": true,
+      "notes": "",
+      "origin": "New v5 circuit",
+      "device_uuid": "e13b34fc20392cf9",
+      "symbol_uuid": "95d9708285ca0711"
+    },
+    "R31": {
+      "model": "SPEC 100k 0.1%",
+      "value": "100k 0.1%",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "BUCK_FB"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "",
+      "origin": "New v5 circuit",
+      "device_uuid": "dbaf8af6b76b33f9",
+      "symbol_uuid": "143c2f7d0f0a5593"
+    },
+    "R32": {
+      "model": "SPEC 1M 1%",
+      "value": "1M 1%",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VBAT_SW"
+        },
+        "2": {
+          "name": "2",
+          "net": "VBAT_SENSE"
+        }
+      },
+      "fit": true,
+      "notes": "",
+      "origin": "New v5 circuit",
+      "device_uuid": "37d9296d026ef88f",
+      "symbol_uuid": "e40740b06f542c03"
+    },
+    "R33": {
+      "model": "SPEC 1M 1%",
+      "value": "1M 1%",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VBAT_SENSE"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "",
+      "origin": "New v5 circuit",
+      "device_uuid": "3d668d7b3136bafb",
+      "symbol_uuid": "c0c8ca56bb929711"
+    },
+    "C34": {
+      "model": "SPEC 100nF",
+      "value": "100nF",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "VBAT_SENSE"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "SAADC long acquisition time, >=0.5 s settling after power-on; 4.2 V battery -> 2.1 V.",
+      "origin": "New v5 circuit",
+      "device_uuid": "7c958d96258c795d",
+      "symbol_uuid": "ba56b2fcd58bdfe5"
+    },
+    "U3": {
+      "model": "nRF52840-QIAA-R",
+      "value": "",
+      "supplier": "",
+      "footprint": "Nordic_AQFN73_7x7_LOCAL",
+      "footprint_uuid": "5360d0f54a95378c",
+      "pins": {
+        "A8": {
+          "name": "P0.31/AIN7",
+          "net": ""
+        },
+        "A10": {
+          "name": "P0.29/AIN5",
+          "net": ""
+        },
+        "A12": {
+          "name": "P0.02/AIN0",
+          "net": "VBAT_SENSE"
+        },
+        "A14": {
+          "name": "P1.15",
+          "net": ""
+        },
+        "A16": {
+          "name": "P1.13",
+          "net": ""
+        },
+        "A18": {
+          "name": "DEC2",
+          "net": ""
+        },
+        "A20": {
+          "name": "P1.10",
+          "net": ""
+        },
+        "A22": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "A23": {
+          "name": "XC2",
+          "net": "HF_XC2"
+        },
+        "B1": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "B3": {
+          "name": "DCC",
+          "net": ""
+        },
+        "B5": {
+          "name": "DEC4",
+          "net": "DEC4_6"
+        },
+        "B7": {
+          "name": "VSS",
+          "net": "GND"
+        },
+        "B9": {
+          "name": "P0.30/AIN6",
+          "net": ""
+        },
+        "B11": {
+          "name": "P0.28/AIN4",
+          "net": ""
+        },
+        "B13": {
+          "name": "P0.03/AIN1",
+          "net": ""
+        },
+        "B15": {
+          "name": "P1.14",
+          "net": ""
+        },
+        "B17": {
+          "name": "P1.12",
+          "net": ""
+        },
+        "B19": {
+          "name": "P1.11",
+          "net": ""
+        },
+        "B24": {
+          "name": "XC1",
+          "net": "HF_XC1"
+        },
+        "C1": {
+          "name": "DEC1",
+          "net": "DEC1"
+        },
+        "D2": {
+          "name": "P0.00/XL1",
+          "net": "LF_XL1"
+        },
+        "D23": {
+          "name": "DEC3",
+          "net": "DEC3"
+        },
+        "E24": {
+          "name": "DEC6",
+          "net": "DEC4_6"
+        },
+        "F2": {
+          "name": "P0.01/XL2",
+          "net": "LF_XL2"
+        },
+        "F23": {
+          "name": "VSS_PA",
+          "net": "GND"
+        },
+        "G1": {
+          "name": "P0.26",
+          "net": ""
+        },
+        "H2": {
+          "name": "P0.27",
+          "net": ""
+        },
+        "H23": {
+          "name": "ANT",
+          "net": "RF_RAW"
+        },
+        "J1": {
+          "name": "P0.04/AIN2",
+          "net": ""
+        },
+        "J24": {
+          "name": "P0.10/NFC2",
+          "net": ""
+        },
+        "K2": {
+          "name": "P0.05/AIN3",
+          "net": ""
+        },
+        "L1": {
+          "name": "P0.06",
+          "net": "LED_STATUS_N"
+        },
+        "L24": {
+          "name": "P0.09/NFC1",
+          "net": ""
+        },
+        "M2": {
+          "name": "P0.07",
+          "net": ""
+        },
+        "N1": {
+          "name": "P0.08",
+          "net": ""
+        },
+        "N24": {
+          "name": "DEC5",
+          "net": "DEC5"
+        },
+        "P2": {
+          "name": "P1.08",
+          "net": ""
+        },
+        "P23": {
+          "name": "P1.07",
+          "net": ""
+        },
+        "R1": {
+          "name": "P1.09",
+          "net": ""
+        },
+        "R24": {
+          "name": "P1.06",
+          "net": ""
+        },
+        "T2": {
+          "name": "P0.11",
+          "net": "ADC_DRDY"
+        },
+        "T23": {
+          "name": "P1.05",
+          "net": ""
+        },
+        "U1": {
+          "name": "P0.12",
+          "net": "IMU_DRDY"
+        },
+        "U24": {
+          "name": "P1.04",
+          "net": ""
+        },
+        "V23": {
+          "name": "P1.03",
+          "net": ""
+        },
+        "W1": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "W24": {
+          "name": "P1.02",
+          "net": ""
+        },
+        "Y2": {
+          "name": "VDDH",
+          "net": "3V3"
+        },
+        "Y23": {
+          "name": "P1.01",
+          "net": ""
+        },
+        "AA24": {
+          "name": "SWDCLK",
+          "net": "SWCLK"
+        },
+        "AB2": {
+          "name": "DCCH",
+          "net": ""
+        },
+        "AC5": {
+          "name": "DECUSB",
+          "net": ""
+        },
+        "AC9": {
+          "name": "P0.14",
+          "net": "SPI_MOSI"
+        },
+        "AC11": {
+          "name": "P0.16",
+          "net": "ADC_CS"
+        },
+        "AC13": {
+          "name": "P0.18/nRESET",
+          "net": "NRST"
+        },
+        "AC15": {
+          "name": "P0.19",
+          "net": ""
+        },
+        "AC17": {
+          "name": "P0.21",
+          "net": ""
+        },
+        "AC19": {
+          "name": "P0.23",
+          "net": ""
+        },
+        "AC21": {
+          "name": "P0.25",
+          "net": ""
+        },
+        "AC24": {
+          "name": "SWDIO",
+          "net": "SWDIO"
+        },
+        "AD2": {
+          "name": "VBUS",
+          "net": "GND"
+        },
+        "AD4": {
+          "name": "D-",
+          "net": ""
+        },
+        "AD6": {
+          "name": "D+",
+          "net": ""
+        },
+        "AD8": {
+          "name": "P0.13",
+          "net": "SPI_SCK"
+        },
+        "AD10": {
+          "name": "P0.15",
+          "net": "SPI_MISO"
+        },
+        "AD12": {
+          "name": "P0.17",
+          "net": "IMU_CS"
+        },
+        "AD14": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "AD16": {
+          "name": "P0.20",
+          "net": ""
+        },
+        "AD18": {
+          "name": "P0.22",
+          "net": ""
+        },
+        "AD20": {
+          "name": "P0.24",
+          "net": ""
+        },
+        "AD22": {
+          "name": "P1.00",
+          "net": ""
+        },
+        "AD23": {
+          "name": "VDD",
+          "net": "3V3"
+        },
+        "EP": {
+          "name": "VSS",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Normal VDD LDO mode (reference configuration 6); DCDCEN=0 and DCDCEN0=0. VBUS=GND, VDDH=VDD. Build F or later preferred.",
+      "origin": "New v5 circuit",
+      "device_uuid": "ed26f3fe7da785ad",
+      "symbol_uuid": "827b0e1a8749c39b"
+    },
+    "C40": {
+      "model": "SPEC 100nF",
+      "value": "100nF",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "DEC1"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Local DEC1 bypass",
+      "origin": "New v5 circuit",
+      "device_uuid": "1ee2ca239aef5652",
+      "symbol_uuid": "ebcdc2f67372f0e6"
+    },
+    "C41": {
+      "model": "SPEC 1uF",
+      "value": "1uF",
+      "supplier": "",
+      "footprint": "C0603_LOCAL",
+      "footprint_uuid": "65a0cc0c071005ae",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "DEC4_6"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "B5 DEC4 and E24 DEC6 must be joined",
+      "origin": "New v5 circuit",
+      "device_uuid": "ef9ebe8f2a72f2b4",
+      "symbol_uuid": "77e81b5a34cbbee1"
+    },
+    "C42": {
+      "model": "SPEC 100pF C0G",
+      "value": "100pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "DEC3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Local DEC3 bypass",
+      "origin": "New v5 circuit",
+      "device_uuid": "e6fe775d766a2ee0",
+      "symbol_uuid": "46f18f21f03bd551"
+    },
+    "C43": {
+      "model": "SPEC 820pF C0G",
+      "value": "820pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "DEC5"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "Fit for older Dxx builds; DNP for Fxx or later. Confirm silicon build before assembly.",
+      "origin": "New v5 circuit",
+      "device_uuid": "cddd883aa9148f5f",
+      "symbol_uuid": "90e0a278564e942d"
+    },
+    "C44": {
+      "model": "SPEC 1uF",
+      "value": "1uF",
+      "supplier": "",
+      "footprint": "C0603_LOCAL",
+      "footprint_uuid": "65a0cc0c071005ae",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "At B1",
+      "origin": "New v5 circuit",
+      "device_uuid": "8ff3cf36dc914925",
+      "symbol_uuid": "6f589334012196fd"
+    },
+    "C45": {
+      "model": "SPEC 100nF",
+      "value": "100nF",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "At A22",
+      "origin": "New v5 circuit",
+      "device_uuid": "77dad3fc63e82de4",
+      "symbol_uuid": "069bfc16643f810a"
+    },
+    "C46": {
+      "model": "SPEC 100nF",
+      "value": "100nF",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "At AD14",
+      "origin": "New v5 circuit",
+      "device_uuid": "45c0ae667de92d72",
+      "symbol_uuid": "892c0c07ca978e51"
+    },
+    "C47": {
+      "model": "SPEC 100nF",
+      "value": "100nF",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "3V3"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "At W1, beside C4",
+      "origin": "New v5 circuit",
+      "device_uuid": "4660d6d72011753c",
+      "symbol_uuid": "cfc47a4f4bc70f80"
+    },
+    "Y1": {
+      "model": "ABM11W-32.0000MHZ-8-B1U-T3",
+      "value": "",
+      "supplier": "",
+      "footprint": "ABRACON_ABM11W_2016",
+      "footprint_uuid": "1ff0d46ba3e58bc2",
+      "pins": {
+        "1": {
+          "name": "X1",
+          "net": "HF_XC1"
+        },
+        "2": {
+          "name": "CASE",
+          "net": "GND"
+        },
+        "3": {
+          "name": "X2",
+          "net": "HF_XC2"
+        },
+        "4": {
+          "name": "CASE",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "32 MHz CL8pF, ESR<=50 ohm; +/-10ppm initial, +/-10ppm stability (-20..+70 C). Include aging/load error in 40ppm RF budget.",
+      "origin": "New v5 circuit",
+      "device_uuid": "ac4f1be3ebb4996c",
+      "symbol_uuid": "026fa34adfd944bf"
+    },
+    "Y2": {
+      "model": "ABS07-32.768KHZ-9-1-T",
+      "value": "",
+      "supplier": "",
+      "footprint": "ABRACON_ABS07_3215",
+      "footprint_uuid": "ca75d09ab493931b",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "LF_XL1"
+        },
+        "2": {
+          "name": "2",
+          "net": "LF_XL2"
+        }
+      },
+      "fit": true,
+      "notes": "CL9pF, ESR<=70kohm, +/-10ppm at 25 C. Temperature drift is additional; advertise conservative LF SCA=500ppm until characterized.",
+      "origin": "New v5 circuit",
+      "device_uuid": "24f4b709c8122a72",
+      "symbol_uuid": "e4b52f3957d29a4c"
+    },
+    "C60": {
+      "model": "SPEC 12pF C0G",
+      "value": "12pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "HF_XC1"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+      "origin": "New v5 circuit",
+      "device_uuid": "49daf9d8ab436c1a",
+      "symbol_uuid": "468e3486a75d2dfd"
+    },
+    "C61": {
+      "model": "SPEC 12pF C0G",
+      "value": "12pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "HF_XC2"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+      "origin": "New v5 circuit",
+      "device_uuid": "9fc1d1bfe6553d73",
+      "symbol_uuid": "60a279c1c979fe74"
+    },
+    "C62": {
+      "model": "SPEC 12pF C0G",
+      "value": "12pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "LF_XL1"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+      "origin": "New v5 circuit",
+      "device_uuid": "3e60b91ba0cb8430",
+      "symbol_uuid": "c5a4453a2046efe6"
+    },
+    "C63": {
+      "model": "SPEC 12pF C0G",
+      "value": "12pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "LF_XL2"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+      "origin": "New v5 circuit",
+      "device_uuid": "45f0625dd86ac0d3",
+      "symbol_uuid": "6e73ab5685d7c3f8"
+    },
+    "C50": {
+      "model": "SPEC 1.0pF C0G",
+      "value": "1.0pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_RAW"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic 4-element RF match, position C3.",
+      "origin": "New v5 circuit",
+      "device_uuid": "71247f4d53d31dd2",
+      "symbol_uuid": "2d8eeebf0e1206c4"
+    },
+    "L40": {
+      "model": "SPEC 4.7nH RF",
+      "value": "4.7nH RF",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_RAW"
+        },
+        "2": {
+          "name": "2",
+          "net": "RF_MID"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic position L1; high-Q RF inductor, 0402.",
+      "origin": "New v5 circuit",
+      "device_uuid": "8e3ae33c1e9cae53",
+      "symbol_uuid": "50e42e00330269a4"
+    },
+    "C51": {
+      "model": "SPEC 1.2pF C0G",
+      "value": "1.2pF C0G",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_MID"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic position C4.",
+      "origin": "New v5 circuit",
+      "device_uuid": "c1f6464a1cf7b6ee",
+      "symbol_uuid": "fdf775186f61124e"
+    },
+    "L41": {
+      "model": "SPEC 2.2nH RF",
+      "value": "2.2nH RF",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_MID"
+        },
+        "2": {
+          "name": "2",
+          "net": "RF_50"
+        }
+      },
+      "fit": true,
+      "notes": "Nordic position L5; output is 50-ohm reference plane.",
+      "origin": "New v5 circuit",
+      "device_uuid": "af2b2fe373c5b174",
+      "symbol_uuid": "c799f675955b4934"
+    },
+    "L42": {
+      "model": "SPEC 4.7nH RF +/-0.1nH",
+      "value": "4.7nH RF +/-0.1nH",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_50"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "AVX P1, initial demo-board matching value only.",
+      "origin": "New v5 circuit",
+      "device_uuid": "25f852587eefa1e6",
+      "symbol_uuid": "f8d1ac7d9595f4ff"
+    },
+    "C53": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "C0402",
+      "footprint_uuid": "bc8060311076619e",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_50"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX P2. Same INPUT side of R42 as P1, per AVX drawing.",
+      "origin": "New v5 circuit",
+      "device_uuid": "e978acdf586f58e1",
+      "symbol_uuid": "b6e2f90a93ad4b6f"
+    },
+    "R42": {
+      "model": "SPEC 0R",
+      "value": "0R",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "RF_50"
+        },
+        "2": {
+          "name": "2",
+          "net": "ANT_FEED"
+        }
+      },
+      "fit": true,
+      "notes": "AVX S1. Antenna-side tuning, not Nordic radio matching.",
+      "origin": "New v5 circuit",
+      "device_uuid": "fb08b939c0fd67ca",
+      "symbol_uuid": "887a31903ff5d9cd"
+    },
+    "ANT1": {
+      "model": "1001312",
+      "value": "",
+      "supplier": "",
+      "footprint": "1001312-01 integrated copper layout REQUIRED",
+      "footprint_uuid": null,
+      "pins": {
+        "1": {
+          "name": "FEED",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "GROUND",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "2.0x1.2x0.55 mm. MUST use 1001312-01 2.4 GHz copper/keepout pattern; no generic footprint assigned.",
+      "origin": "New v5 circuit",
+      "device_uuid": "886933e0ec2c7875",
+      "symbol_uuid": "4c830198cf12ca41"
+    },
+    "R43": {
+      "model": "SPEC 0R",
+      "value": "0R",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": true,
+      "notes": "AVX distributed shorting position R1; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "9177c15bb5a3f004",
+      "symbol_uuid": "c18f9a5ed3e6eb2d"
+    },
+    "R44": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R2; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "afecea601175a600",
+      "symbol_uuid": "585c028d008da02f"
+    },
+    "R45": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R3; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "b7a9f31ff5227108",
+      "symbol_uuid": "3764c384652d717c"
+    },
+    "R46": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R4; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "bd298519ba230eaf",
+      "symbol_uuid": "7039a4b66b0c0032"
+    },
+    "R47": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R5; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "79bbbaa795567096",
+      "symbol_uuid": "b03d10fa6a0099fa"
+    },
+    "R48": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R6; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "55e5b2d5d501b4b7",
+      "symbol_uuid": "fab09ae6354a26df"
+    },
+    "R49": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R7; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "8c02f967e304cb4b",
+      "symbol_uuid": "0e97f44bb6ef6441"
+    },
+    "R50": {
+      "model": "SPEC DNP tuning",
+      "value": "DNP tuning",
+      "supplier": "",
+      "footprint": "R0402",
+      "footprint_uuid": "b73f2914d4c26094",
+      "pins": {
+        "1": {
+          "name": "1",
+          "net": "ANT_FEED"
+        },
+        "2": {
+          "name": "2",
+          "net": "GND"
+        }
+      },
+      "fit": false,
+      "notes": "AVX distributed shorting position R8; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+      "origin": "New v5 circuit",
+      "device_uuid": "5150d974f970c87b",
+      "symbol_uuid": "b621eb1c3f9ff200"
+    }
+  },
+  "nets": {
+    "GND": [
+      "U1.17",
+      "U1.14",
+      "U2.6",
+      "U4.2",
+      "J2.1",
+      "J3.1",
+      "D2.2",
+      "R2.1",
+      "C1.2",
+      "C2.1",
+      "C3.1",
+      "C4.2",
+      "C5.1",
+      "C6.1",
+      "C8.2",
+      "C9.1",
+      "C10.1",
+      "C14.2",
+      "C15.1",
+      "C16.2",
+      "C17.1",
+      "C18.2",
+      "J4.2",
+      "U6.3",
+      "U6.9",
+      "U6.11",
+      "C30.2",
+      "C31.2",
+      "C32.2",
+      "C33.2",
+      "R31.2",
+      "R33.2",
+      "C34.2",
+      "U3.B7",
+      "U3.F23",
+      "U3.AD2",
+      "U3.EP",
+      "C40.2",
+      "C41.2",
+      "C42.2",
+      "C43.2",
+      "C44.2",
+      "C45.2",
+      "C46.2",
+      "C47.2",
+      "Y1.2",
+      "Y1.4",
+      "C60.2",
+      "C61.2",
+      "C62.2",
+      "C63.2",
+      "C50.2",
+      "C51.2",
+      "L42.2",
+      "C53.2",
+      "ANT1.2",
+      "R43.2",
+      "R44.2",
+      "R45.2",
+      "R46.2",
+      "R47.2",
+      "R48.2",
+      "R49.2",
+      "R50.2"
+    ],
+    "ADC_REFOUT": [
+      "U1.16",
+      "C8.1"
+    ],
+    "3V3": [
+      "U1.15",
+      "U1.13",
+      "U2.5",
+      "U2.8",
+      "U4.5",
+      "J2.2",
+      "J3.2",
+      "R1.2",
+      "R7.1",
+      "R8.1",
+      "R11.2",
+      "R20.1",
+      "C2.2",
+      "C3.2",
+      "C4.1",
+      "C5.2",
+      "C6.2",
+      "C9.2",
+      "C10.2",
+      "U3.A22",
+      "U3.B1",
+      "U3.W1",
+      "U3.Y2",
+      "U3.AD14",
+      "U3.AD23",
+      "C44.1",
+      "C45.1",
+      "C46.1",
+      "C47.1"
+    ],
+    "SPI_SCK": [
+      "U1.12",
+      "U2.13",
+      "U3.AD8"
+    ],
+    "SPI_MOSI": [
+      "U1.11",
+      "U2.14",
+      "U3.AC9"
+    ],
+    "SPI_MISO": [
+      "U1.10",
+      "U2.1",
+      "U3.AD10"
+    ],
+    "ADC_CS": [
+      "U1.9",
+      "R7.2",
+      "U3.AC11"
+    ],
+    "ADC_DRDY": [
+      "U1.8",
+      "U3.T2"
+    ],
+    "F_ADC_N": [
+      "U1.4",
+      "R4.2",
+      "C12.1",
+      "C15.2"
+    ],
+    "F_ADC_P": [
+      "U1.3",
+      "R3.2",
+      "C12.2",
+      "C14.1"
+    ],
+    "H_ADC_P": [
+      "U1.2",
+      "R5.2",
+      "C13.2",
+      "C16.1"
+    ],
+    "H_ADC_N": [
+      "U1.1",
+      "R6.2",
+      "C13.1",
+      "C17.2"
+    ],
+    "IMU_DRDY": [
+      "U2.4",
+      "U3.U1"
+    ],
+    "IMU_CS": [
+      "U2.12",
+      "R8.2",
+      "U3.AD12"
+    ],
+    "3V6": [
+      "U4.3",
+      "U4.1",
+      "C1.1",
+      "U6.1",
+      "C31.1",
+      "C32.1",
+      "R30.1"
+    ],
+    "H1": [
+      "J2.3",
+      "R5.1"
+    ],
+    "F1": [
+      "J2.4",
+      "R3.1"
+    ],
+    "F2": [
+      "J2.5",
+      "R4.1"
+    ],
+    "SWDIO": [
+      "J3.5",
+      "U3.AC24"
+    ],
+    "SWCLK": [
+      "J3.4",
+      "U3.AA24"
+    ],
+    "NRST": [
+      "J3.3",
+      "R11.1",
+      "C18.1",
+      "U3.AC13"
+    ],
+    "LED_A": [
+      "LED1.1",
+      "R20.2"
+    ],
+    "LED_STATUS_N": [
+      "LED1.2",
+      "U3.L1"
+    ],
+    "VBAT_SW": [
+      "D2.1",
+      "SW1.2",
+      "U6.5",
+      "U6.6",
+      "U6.7",
+      "U6.8",
+      "C30.1",
+      "C33.1",
+      "R32.1"
+    ],
+    "H_MID": [
+      "R1.1",
+      "R2.2",
+      "R6.1"
+    ],
+    "VBAT": [
+      "J4.1",
+      "SW1.1"
+    ],
+    "SW_L2": [
+      "U6.2",
+      "L1.2"
+    ],
+    "SW_L1": [
+      "U6.4",
+      "L1.1"
+    ],
+    "BUCK_FB": [
+      "U6.10",
+      "R30.2",
+      "R31.1"
+    ],
+    "VBAT_SENSE": [
+      "R32.2",
+      "R33.1",
+      "C34.1",
+      "U3.A12"
+    ],
+    "HF_XC2": [
+      "U3.A23",
+      "Y1.3",
+      "C61.1"
+    ],
+    "DEC4_6": [
+      "U3.B5",
+      "U3.E24",
+      "C41.1"
+    ],
+    "HF_XC1": [
+      "U3.B24",
+      "Y1.1",
+      "C60.1"
+    ],
+    "DEC1": [
+      "U3.C1",
+      "C40.1"
+    ],
+    "LF_XL1": [
+      "U3.D2",
+      "Y2.1",
+      "C62.1"
+    ],
+    "DEC3": [
+      "U3.D23",
+      "C42.1"
+    ],
+    "LF_XL2": [
+      "U3.F2",
+      "Y2.2",
+      "C63.1"
+    ],
+    "RF_RAW": [
+      "U3.H23",
+      "C50.1",
+      "L40.1"
+    ],
+    "DEC5": [
+      "U3.N24",
+      "C43.1"
+    ],
+    "RF_MID": [
+      "L40.2",
+      "C51.1",
+      "L41.1"
+    ],
+    "RF_50": [
+      "L41.2",
+      "L42.1",
+      "C53.1",
+      "R42.1"
+    ],
+    "ANT_FEED": [
+      "R42.2",
+      "ANT1.1",
+      "R43.1",
+      "R44.1",
+      "R45.1",
+      "R46.1",
+      "R47.1",
+      "R48.1",
+      "R49.1",
+      "R50.1"
+    ]
+  },
+  "nc_pins": {
+    "U1.7": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U1.6": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U1.5": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U2.2": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U2.3": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U2.7": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U2.9": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U2.10": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U2.11": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U4.4": "Intentionally unused / mechanical / reserved; do not connect.",
+    "J3.7": "Intentionally unused / mechanical / reserved; do not connect.",
+    "J3.6": "Intentionally unused / mechanical / reserved; do not connect.",
+    "J4.MP": "Intentionally unused / mechanical / reserved; do not connect.",
+    "SW1.3": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.A8": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.A10": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.A14": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.A16": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.A18": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.A20": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B3": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B9": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B11": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B13": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B15": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B17": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.B19": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.G1": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.H2": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.J1": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.J24": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.K2": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.L24": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.M2": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.N1": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.P2": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.P23": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.R1": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.R24": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.T23": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.U24": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.V23": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.W24": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.Y23": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AB2": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AC5": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AC15": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AC17": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AC19": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AC21": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AD4": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AD6": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AD16": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AD18": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AD20": "Intentionally unused / mechanical / reserved; do not connect.",
+    "U3.AD22": "Intentionally unused / mechanical / reserved; do not connect."
+  },
+  "placements": {
+    "J4": [
+      0,
+      230,
+      230
+    ],
+    "SW1": [
+      0,
+      570,
+      230
+    ],
+    "U6": [
+      0,
+      920,
+      260
+    ],
+    "U4": [
+      0,
+      1265,
+      395
+    ],
+    "D2": [
+      0,
+      230,
+      530
+    ],
+    "L1": [
+      0,
+      575,
+      530
+    ],
+    "R30": [
+      0,
+      920,
+      530
+    ],
+    "R31": [
+      0,
+      1265,
+      530
+    ],
+    "C30": [
+      0,
+      230,
+      630
+    ],
+    "C31": [
+      0,
+      575,
+      630
+    ],
+    "C32": [
+      0,
+      920,
+      630
+    ],
+    "C33": [
+      0,
+      1265,
+      630
+    ],
+    "C1": [
+      0,
+      230,
+      730
+    ],
+    "C2": [
+      0,
+      575,
+      730
+    ],
+    "R32": [
+      0,
+      920,
+      730
+    ],
+    "R33": [
+      0,
+      1265,
+      730
+    ],
+    "C34": [
+      0,
+      230,
+      830
+    ],
+    "J2": [
+      1,
+      270,
+      245
+    ],
+    "U1": [
+      1,
+      1040,
+      280
+    ],
+    "R1": [
+      1,
+      230,
+      520
+    ],
+    "R2": [
+      1,
+      575,
+      520
+    ],
+    "R5": [
+      1,
+      920,
+      520
+    ],
+    "R6": [
+      1,
+      1265,
+      520
+    ],
+    "R3": [
+      1,
+      230,
+      620
+    ],
+    "R4": [
+      1,
+      575,
+      620
+    ],
+    "C13": [
+      1,
+      920,
+      620
+    ],
+    "C12": [
+      1,
+      1265,
+      620
+    ],
+    "C16": [
+      1,
+      230,
+      720
+    ],
+    "C17": [
+      1,
+      575,
+      720
+    ],
+    "C14": [
+      1,
+      920,
+      720
+    ],
+    "C15": [
+      1,
+      1265,
+      720
+    ],
+    "R7": [
+      1,
+      230,
+      820
+    ],
+    "C5": [
+      1,
+      575,
+      820
+    ],
+    "C6": [
+      1,
+      920,
+      820
+    ],
+    "C8": [
+      1,
+      1265,
+      820
+    ],
+    "U2": [
+      2,
+      410,
+      260
+    ],
+    "J3": [
+      2,
+      1130,
+      260
+    ],
+    "R8": [
+      2,
+      230,
+      570
+    ],
+    "C9": [
+      2,
+      575,
+      570
+    ],
+    "C10": [
+      2,
+      920,
+      570
+    ],
+    "R11": [
+      2,
+      1265,
+      570
+    ],
+    "C18": [
+      2,
+      230,
+      690
+    ],
+    "R20": [
+      2,
+      575,
+      690
+    ],
+    "LED1": [
+      2,
+      920,
+      690
+    ],
+    "U3": [
+      3,
+      750,
+      510
+    ],
+    "C3": [
+      4,
+      230,
+      250
+    ],
+    "C4": [
+      4,
+      575,
+      250
+    ],
+    "C40": [
+      4,
+      920,
+      250
+    ],
+    "C41": [
+      4,
+      1265,
+      250
+    ],
+    "C42": [
+      4,
+      230,
+      350
+    ],
+    "C43": [
+      4,
+      575,
+      350
+    ],
+    "C44": [
+      4,
+      920,
+      350
+    ],
+    "C45": [
+      4,
+      1265,
+      350
+    ],
+    "C46": [
+      4,
+      230,
+      450
+    ],
+    "C47": [
+      4,
+      575,
+      450
+    ],
+    "Y1": [
+      4,
+      410,
+      655
+    ],
+    "Y2": [
+      4,
+      1110,
+      655
+    ],
+    "C60": [
+      4,
+      230,
+      835
+    ],
+    "C61": [
+      4,
+      575,
+      835
+    ],
+    "C62": [
+      4,
+      920,
+      835
+    ],
+    "C63": [
+      4,
+      1265,
+      835
+    ],
+    "ANT1": [
+      5,
+      1130,
+      230
+    ],
+    "C50": [
+      5,
+      230,
+      460
+    ],
+    "L40": [
+      5,
+      575,
+      460
+    ],
+    "C51": [
+      5,
+      920,
+      460
+    ],
+    "L41": [
+      5,
+      1265,
+      460
+    ],
+    "L42": [
+      5,
+      230,
+      570
+    ],
+    "C53": [
+      5,
+      575,
+      570
+    ],
+    "R42": [
+      5,
+      920,
+      570
+    ],
+    "R43": [
+      5,
+      1265,
+      570
+    ],
+    "R44": [
+      5,
+      230,
+      680
+    ],
+    "R45": [
+      5,
+      575,
+      680
+    ],
+    "R46": [
+      5,
+      920,
+      680
+    ],
+    "R47": [
+      5,
+      1265,
+      680
+    ],
+    "R48": [
+      5,
+      230,
+      790
+    ],
+    "R49": [
+      5,
+      575,
+      790
+    ],
+    "R50": [
+      5,
+      920,
+      790
+    ]
+  },
+  "visuals": {
+    "U1": {
+      "width": 130,
+      "height": 200,
+      "simple": false,
+      "pins": {
+        "17": [
+          -150,
+          -80.0,
+          -1
+        ],
+        "16": [
+          -150,
+          -60.0,
+          -1
+        ],
+        "15": [
+          -150,
+          -40.0,
+          -1
+        ],
+        "14": [
+          -150,
+          -20.0,
+          -1
+        ],
+        "13": [
+          -150,
+          0.0,
+          -1
+        ],
+        "12": [
+          -150,
+          20.0,
+          -1
+        ],
+        "11": [
+          -150,
+          40.0,
+          -1
+        ],
+        "10": [
+          -150,
+          60.0,
+          -1
+        ],
+        "9": [
+          -150,
+          80.0,
+          -1
+        ],
+        "8": [
+          150,
+          -80.0,
+          1
+        ],
+        "7": [
+          150,
+          -60.0,
+          1
+        ],
+        "6": [
+          150,
+          -40.0,
+          1
+        ],
+        "5": [
+          150,
+          -20.0,
+          1
+        ],
+        "4": [
+          150,
+          0.0,
+          1
+        ],
+        "3": [
+          150,
+          20.0,
+          1
+        ],
+        "2": [
+          150,
+          40.0,
+          1
+        ],
+        "1": [
+          150,
+          60.0,
+          1
+        ]
+      }
+    },
+    "U2": {
+      "width": 130,
+      "height": 160,
+      "simple": false,
+      "pins": {
+        "1": [
+          -150,
+          -60.0,
+          -1
+        ],
+        "2": [
+          -150,
+          -40.0,
+          -1
+        ],
+        "3": [
+          -150,
+          -20.0,
+          -1
+        ],
+        "4": [
+          -150,
+          0.0,
+          -1
+        ],
+        "5": [
+          -150,
+          20.0,
+          -1
+        ],
+        "6": [
+          -150,
+          40.0,
+          -1
+        ],
+        "7": [
+          -150,
+          60.0,
+          -1
+        ],
+        "8": [
+          150,
+          -60.0,
+          1
+        ],
+        "9": [
+          150,
+          -40.0,
+          1
+        ],
+        "10": [
+          150,
+          -20.0,
+          1
+        ],
+        "11": [
+          150,
+          0.0,
+          1
+        ],
+        "12": [
+          150,
+          20.0,
+          1
+        ],
+        "13": [
+          150,
+          40.0,
+          1
+        ],
+        "14": [
+          150,
+          60.0,
+          1
+        ]
+      }
+    },
+    "U4": {
+      "width": 88,
+      "height": 80,
+      "simple": false,
+      "pins": {
+        "2": [
+          -108,
+          -20.0,
+          -1
+        ],
+        "3": [
+          -108,
+          0.0,
+          -1
+        ],
+        "1": [
+          -108,
+          20.0,
+          -1
+        ],
+        "4": [
+          108,
+          -20.0,
+          1
+        ],
+        "5": [
+          108,
+          0.0,
+          1
+        ]
+      }
+    },
+    "J2": {
+      "width": 88,
+      "height": 80,
+      "simple": false,
+      "pins": {
+        "3": [
+          -108,
+          -20.0,
+          -1
+        ],
+        "4": [
+          -108,
+          0.0,
+          -1
+        ],
+        "5": [
+          -108,
+          20.0,
+          -1
+        ],
+        "1": [
+          108,
+          -20.0,
+          1
+        ],
+        "2": [
+          108,
+          0.0,
+          1
+        ]
+      }
+    },
+    "J3": {
+      "width": 88,
+      "height": 100,
+      "simple": false,
+      "pins": {
+        "7": [
+          -108,
+          -30.0,
+          -1
+        ],
+        "6": [
+          -108,
+          -10.0,
+          -1
+        ],
+        "5": [
+          -108,
+          10.0,
+          -1
+        ],
+        "4": [
+          -108,
+          30.0,
+          -1
+        ],
+        "3": [
+          108,
+          -30.0,
+          1
+        ],
+        "2": [
+          108,
+          -10.0,
+          1
+        ],
+        "1": [
+          108,
+          10.0,
+          1
+        ]
+      }
+    },
+    "LED1": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "D2": {
+      "width": 88,
+      "height": 40,
+      "simple": false,
+      "pins": {
+        "2": [
+          -108,
+          0.0,
+          -1
+        ],
+        "1": [
+          108,
+          0.0,
+          1
+        ]
+      }
+    },
+    "R1": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R2": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R3": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R4": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R5": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R6": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R7": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R8": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R11": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R20": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C1": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C2": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C3": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C4": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C5": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C6": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C8": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C9": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C10": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C12": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C13": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C14": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C15": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C16": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C17": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C18": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "2": [
+          -34,
+          0,
+          -1
+        ],
+        "1": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "J4": {
+      "width": 88,
+      "height": 60,
+      "simple": false,
+      "pins": {
+        "1": [
+          -108,
+          -10.0,
+          -1
+        ],
+        "2": [
+          -108,
+          10.0,
+          -1
+        ],
+        "MP": [
+          108,
+          -10.0,
+          1
+        ]
+      }
+    },
+    "SW1": {
+      "width": 88,
+      "height": 60,
+      "simple": false,
+      "pins": {
+        "1": [
+          -108,
+          -10.0,
+          -1
+        ],
+        "2": [
+          -108,
+          10.0,
+          -1
+        ],
+        "3": [
+          108,
+          -10.0,
+          1
+        ]
+      }
+    },
+    "U6": {
+      "width": 88,
+      "height": 140,
+      "simple": false,
+      "pins": {
+        "1": [
+          -108,
+          -50.0,
+          -1
+        ],
+        "2": [
+          -108,
+          -30.0,
+          -1
+        ],
+        "3": [
+          -108,
+          -10.0,
+          -1
+        ],
+        "4": [
+          -108,
+          10.0,
+          -1
+        ],
+        "5": [
+          -108,
+          30.0,
+          -1
+        ],
+        "6": [
+          -108,
+          50.0,
+          -1
+        ],
+        "7": [
+          108,
+          -50.0,
+          1
+        ],
+        "8": [
+          108,
+          -30.0,
+          1
+        ],
+        "9": [
+          108,
+          -10.0,
+          1
+        ],
+        "10": [
+          108,
+          10.0,
+          1
+        ],
+        "11": [
+          108,
+          30.0,
+          1
+        ]
+      }
+    },
+    "L1": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C30": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C31": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C32": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C33": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R30": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R31": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R32": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R33": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C34": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "U3": {
+      "width": 160,
+      "height": 760,
+      "simple": false,
+      "pins": {
+        "A8": [
+          -180,
+          -360.0,
+          -1
+        ],
+        "A10": [
+          -180,
+          -340.0,
+          -1
+        ],
+        "A12": [
+          -180,
+          -320.0,
+          -1
+        ],
+        "A14": [
+          -180,
+          -300.0,
+          -1
+        ],
+        "A16": [
+          -180,
+          -280.0,
+          -1
+        ],
+        "A18": [
+          -180,
+          -260.0,
+          -1
+        ],
+        "A20": [
+          -180,
+          -240.0,
+          -1
+        ],
+        "A22": [
+          -180,
+          -220.0,
+          -1
+        ],
+        "A23": [
+          -180,
+          -200.0,
+          -1
+        ],
+        "B1": [
+          -180,
+          -180.0,
+          -1
+        ],
+        "B3": [
+          -180,
+          -160.0,
+          -1
+        ],
+        "B5": [
+          -180,
+          -140.0,
+          -1
+        ],
+        "B7": [
+          -180,
+          -120.0,
+          -1
+        ],
+        "B9": [
+          -180,
+          -100.0,
+          -1
+        ],
+        "B11": [
+          -180,
+          -80.0,
+          -1
+        ],
+        "B13": [
+          -180,
+          -60.0,
+          -1
+        ],
+        "B15": [
+          -180,
+          -40.0,
+          -1
+        ],
+        "B17": [
+          -180,
+          -20.0,
+          -1
+        ],
+        "B19": [
+          -180,
+          0.0,
+          -1
+        ],
+        "B24": [
+          -180,
+          20.0,
+          -1
+        ],
+        "C1": [
+          -180,
+          40.0,
+          -1
+        ],
+        "D2": [
+          -180,
+          60.0,
+          -1
+        ],
+        "D23": [
+          -180,
+          80.0,
+          -1
+        ],
+        "E24": [
+          -180,
+          100.0,
+          -1
+        ],
+        "F2": [
+          -180,
+          120.0,
+          -1
+        ],
+        "F23": [
+          -180,
+          140.0,
+          -1
+        ],
+        "G1": [
+          -180,
+          160.0,
+          -1
+        ],
+        "H2": [
+          -180,
+          180.0,
+          -1
+        ],
+        "H23": [
+          -180,
+          200.0,
+          -1
+        ],
+        "J1": [
+          -180,
+          220.0,
+          -1
+        ],
+        "J24": [
+          -180,
+          240.0,
+          -1
+        ],
+        "K2": [
+          -180,
+          260.0,
+          -1
+        ],
+        "L1": [
+          -180,
+          280.0,
+          -1
+        ],
+        "L24": [
+          -180,
+          300.0,
+          -1
+        ],
+        "M2": [
+          -180,
+          320.0,
+          -1
+        ],
+        "N1": [
+          -180,
+          340.0,
+          -1
+        ],
+        "N24": [
+          -180,
+          360.0,
+          -1
+        ],
+        "P2": [
+          180,
+          -360.0,
+          1
+        ],
+        "P23": [
+          180,
+          -340.0,
+          1
+        ],
+        "R1": [
+          180,
+          -320.0,
+          1
+        ],
+        "R24": [
+          180,
+          -300.0,
+          1
+        ],
+        "T2": [
+          180,
+          -280.0,
+          1
+        ],
+        "T23": [
+          180,
+          -260.0,
+          1
+        ],
+        "U1": [
+          180,
+          -240.0,
+          1
+        ],
+        "U24": [
+          180,
+          -220.0,
+          1
+        ],
+        "V23": [
+          180,
+          -200.0,
+          1
+        ],
+        "W1": [
+          180,
+          -180.0,
+          1
+        ],
+        "W24": [
+          180,
+          -160.0,
+          1
+        ],
+        "Y2": [
+          180,
+          -140.0,
+          1
+        ],
+        "Y23": [
+          180,
+          -120.0,
+          1
+        ],
+        "AA24": [
+          180,
+          -100.0,
+          1
+        ],
+        "AB2": [
+          180,
+          -80.0,
+          1
+        ],
+        "AC5": [
+          180,
+          -60.0,
+          1
+        ],
+        "AC9": [
+          180,
+          -40.0,
+          1
+        ],
+        "AC11": [
+          180,
+          -20.0,
+          1
+        ],
+        "AC13": [
+          180,
+          0.0,
+          1
+        ],
+        "AC15": [
+          180,
+          20.0,
+          1
+        ],
+        "AC17": [
+          180,
+          40.0,
+          1
+        ],
+        "AC19": [
+          180,
+          60.0,
+          1
+        ],
+        "AC21": [
+          180,
+          80.0,
+          1
+        ],
+        "AC24": [
+          180,
+          100.0,
+          1
+        ],
+        "AD2": [
+          180,
+          120.0,
+          1
+        ],
+        "AD4": [
+          180,
+          140.0,
+          1
+        ],
+        "AD6": [
+          180,
+          160.0,
+          1
+        ],
+        "AD8": [
+          180,
+          180.0,
+          1
+        ],
+        "AD10": [
+          180,
+          200.0,
+          1
+        ],
+        "AD12": [
+          180,
+          220.0,
+          1
+        ],
+        "AD14": [
+          180,
+          240.0,
+          1
+        ],
+        "AD16": [
+          180,
+          260.0,
+          1
+        ],
+        "AD18": [
+          180,
+          280.0,
+          1
+        ],
+        "AD20": [
+          180,
+          300.0,
+          1
+        ],
+        "AD22": [
+          180,
+          320.0,
+          1
+        ],
+        "AD23": [
+          180,
+          340.0,
+          1
+        ],
+        "EP": [
+          180,
+          360.0,
+          1
+        ]
+      }
+    },
+    "C40": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C41": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C42": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C43": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C44": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C45": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C46": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C47": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "Y1": {
+      "width": 88,
+      "height": 60,
+      "simple": false,
+      "pins": {
+        "1": [
+          -108,
+          -10.0,
+          -1
+        ],
+        "2": [
+          -108,
+          10.0,
+          -1
+        ],
+        "3": [
+          108,
+          -10.0,
+          1
+        ],
+        "4": [
+          108,
+          10.0,
+          1
+        ]
+      }
+    },
+    "Y2": {
+      "width": 88,
+      "height": 40,
+      "simple": false,
+      "pins": {
+        "1": [
+          -108,
+          0.0,
+          -1
+        ],
+        "2": [
+          108,
+          0.0,
+          1
+        ]
+      }
+    },
+    "C60": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C61": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C62": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C63": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C50": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "L40": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C51": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "L41": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "L42": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "C53": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R42": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "ANT1": {
+      "width": 88,
+      "height": 40,
+      "simple": false,
+      "pins": {
+        "1": [
+          -108,
+          0.0,
+          -1
+        ],
+        "2": [
+          108,
+          0.0,
+          1
+        ]
+      }
+    },
+    "R43": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R44": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R45": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R46": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R47": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R48": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R49": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    },
+    "R50": {
+      "width": 14,
+      "height": 10,
+      "simple": true,
+      "pins": {
+        "1": [
+          -34,
+          0,
+          -1
+        ],
+        "2": [
+          34,
+          0,
+          1
+        ]
+      }
+    }
+  },
+  "sheets": [
+    [
+      "01 Power",
+      "Battery -> 3.6 V buck-boost -> 3.3 V low-noise LDO"
+    ],
+    [
+      "02 Pressure",
+      "Original bridge excitation, completion resistors and ADC filters"
+    ],
+    [
+      "03 Motion and service",
+      "Original IMU, sensor interrupts, SWD and status LED"
+    ],
+    [
+      "04 BLE controller",
+      "nRF52840-QIAA / physical pad names / all pins accounted for"
+    ],
+    [
+      "05 Clocks and bypass",
+      "Normal VDD LDO mode; external HF and LF crystals"
+    ],
+    [
+      "06 RF and antenna",
+      "Nordic 4-element match + AVX 1001312-01 reference topology"
+    ]
+  ],
+  "sheet_notes": {
+    "0": [
+      "J4: protected 1S Li-ion, 4.2 V maximum. Unplug battery for external charging.",
+      "SW1.2 = COMMON; pin 3 open. No charger or cell protection is included on this board.",
+      "3V6 = 0.5 x (1 + 620k/100k). PS/SYNC high selects forced PWM.",
+      "VBAT_SENSE = VBAT_SW / 2. Allow 0.5 s settling; long SAADC acquisition."
+    ],
+    "1": [
+      "Topology, values, 3V3 excitation and pin polarities retained from v3.5 / PCB3.",
+      "AIN1 - AIN0: half bridge. AIN2 - AIN3: full bridge. REFOUT only bypassed by C8.",
+      "Target: OSR256, PGA32, AVDD reference, alternating 500 us slots, 1000 SPS per bridge."
+    ],
+    "2": [
+      "IMU: 1600 Hz, 20-bit HiRes FIFO, original range/filter configuration.",
+      "J3.2 = VTref sense ONLY. No debugger power injection while battery supply is present.",
+      "No LTC input. Bluetooth synchronization requires new firmware and accuracy validation."
+    ],
+    "3": [
+      "Normal VDD LDO: VDDH=3V3, VBUS=GND; DCC/DCCH/DEC2/DECUSB left open.",
+      "All unconnected pin ends have an NC mark. EP, B7 and F23 are ground.",
+      "SPI mode 3 at 4 MHz; enable P0.18 nRESET in UICR. Keep both DC/DC regulators disabled."
+    ],
+    "4": [
+      "C43: DNP for silicon build Fxx and later; fit 820 pF for older Dxx builds.",
+      "Y1: 32 MHz CL8pF, -20..+70 C. Y2: 32.768 kHz CL9pF; LF SCA=500ppm initially.",
+      "12 pF loads are reference starting values; verify effective CL on final PCB."
+    ],
+    "5": [
+      "RF_RAW -> L40 -> RF_MID -> L41 -> RF_50 -> R42 -> ANT_FEED.",
+      "Nordic: C50=1pF, L40=4.7nH, C51=1.2pF, L41=2.2nH. Copy reference placement.",
+      "AVX: L42=P1, C53=P2(DNP), R42=S1, R43..R50=R1..R8. Values require VNA tuning.",
+      "R43 is a DISTRIBUTED shorting strap at AVX R1 position. Do not place it at the feed.",
+      "ANT1 footprint intentionally unassigned: import the full 1001312-01 copper pattern."
+    ]
+  },
+  "retained_refs": [
+    "U1",
+    "U2",
+    "U4",
+    "J2",
+    "J3",
+    "LED1",
+    "D2",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R11",
+    "R20",
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C8",
+    "C9",
+    "C10",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18"
+  ],
+  "net_aliases": {
+    "$1N32": "H_MID",
+    "$1N38": "ADC_REFOUT",
+    "$1N42": "IMU_CS",
+    "$1N47": "NRST",
+    "$1N45": "SWDIO",
+    "$1N46": "SWCLK",
+    "$1N49": "F_ADC_P",
+    "$1N50": "H_ADC_N",
+    "$1N51": "H_ADC_P",
+    "$1N52": "F_ADC_N",
+    "$1N81": "LED_A",
+    "$1N82": "LED_STATUS_N",
+    "5V": "3V6"
+  },
+  "unassigned_footprints": [
+    "ANT1"
+  ],
+  "provisional_footprints": [
+    "L1"
+  ]
+}

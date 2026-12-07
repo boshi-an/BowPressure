@@ -1,0 +1,772 @@
+[
+  {
+    "reference": "ANT1",
+    "model": "1001312",
+    "value": "",
+    "supplier": "",
+    "footprint": "1001312-01 integrated copper layout REQUIRED",
+    "fit": true,
+    "notes": "2.0x1.2x0.55 mm. MUST use 1001312-01 2.4 GHz copper/keepout pattern; no generic footprint assigned.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C1",
+    "model": "GRM155R61A106ME11D",
+    "value": "10uF",
+    "supplier": "C408132",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "LDO input bypass on 3V6.",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C2",
+    "model": "GRM155R61A106ME11D",
+    "value": "10uF",
+    "supplier": "C408132",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C3",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Local nRF VDD bypass at AD23.",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C4",
+    "model": "GRM155R61A106ME11D",
+    "value": "10uF",
+    "supplier": "C408132",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "nRF VDD bulk at W1.",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C5",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C6",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C8",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C9",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C10",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C12",
+    "model": "GRM1555C1H103JE01D",
+    "value": "10nF",
+    "supplier": "C22400107",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C13",
+    "model": "GRM1555C1H103JE01D",
+    "value": "10nF",
+    "supplier": "C22400107",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C14",
+    "model": "GRM1555C1H102JA01D",
+    "value": "1nF",
+    "supplier": "C76947",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C15",
+    "model": "GRM1555C1H102JA01D",
+    "value": "1nF",
+    "supplier": "C76947",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C16",
+    "model": "GRM1555C1H102JA01D",
+    "value": "1nF",
+    "supplier": "C76947",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C17",
+    "model": "GRM1555C1H102JA01D",
+    "value": "1nF",
+    "supplier": "C76947",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C18",
+    "model": "CL05B104KO5NNNC",
+    "value": "100nF",
+    "supplier": "C1525",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "nRF reset filter; enable P0.18 nRESET in UICR.",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "C30",
+    "model": "SPEC 10uF 10V X7R",
+    "value": "10uF 10V X7R",
+    "supplier": "",
+    "footprint": "C0603_LOCAL",
+    "fit": true,
+    "notes": "Check DC-bias effective capacitance; C31+C32 >=10uF effective at 3.6 V.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C31",
+    "model": "SPEC 10uF 10V X7R",
+    "value": "10uF 10V X7R",
+    "supplier": "",
+    "footprint": "C0603_LOCAL",
+    "fit": true,
+    "notes": "Check DC-bias effective capacitance; C31+C32 >=10uF effective at 3.6 V.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C32",
+    "model": "SPEC 10uF 10V X7R",
+    "value": "10uF 10V X7R",
+    "supplier": "",
+    "footprint": "C0603_LOCAL",
+    "fit": true,
+    "notes": "Check DC-bias effective capacitance; C31+C32 >=10uF effective at 3.6 V.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C33",
+    "model": "SPEC 100nF",
+    "value": "100nF",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Place directly at U6 VINA pin 8.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C34",
+    "model": "SPEC 100nF",
+    "value": "100nF",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "SAADC long acquisition time, >=0.5 s settling after power-on; 4.2 V battery -> 2.1 V.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C40",
+    "model": "SPEC 100nF",
+    "value": "100nF",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Local DEC1 bypass",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C41",
+    "model": "SPEC 1uF",
+    "value": "1uF",
+    "supplier": "",
+    "footprint": "C0603_LOCAL",
+    "fit": true,
+    "notes": "B5 DEC4 and E24 DEC6 must be joined",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C42",
+    "model": "SPEC 100pF C0G",
+    "value": "100pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Local DEC3 bypass",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C43",
+    "model": "SPEC 820pF C0G",
+    "value": "820pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": false,
+    "notes": "Fit for older Dxx builds; DNP for Fxx or later. Confirm silicon build before assembly.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C44",
+    "model": "SPEC 1uF",
+    "value": "1uF",
+    "supplier": "",
+    "footprint": "C0603_LOCAL",
+    "fit": true,
+    "notes": "At B1",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C45",
+    "model": "SPEC 100nF",
+    "value": "100nF",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "At A22",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C46",
+    "model": "SPEC 100nF",
+    "value": "100nF",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "At AD14",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C47",
+    "model": "SPEC 100nF",
+    "value": "100nF",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "At W1, beside C4",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C50",
+    "model": "SPEC 1.0pF C0G",
+    "value": "1.0pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Nordic 4-element RF match, position C3.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C51",
+    "model": "SPEC 1.2pF C0G",
+    "value": "1.2pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Nordic position C4.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C53",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": false,
+    "notes": "AVX P2. Same INPUT side of R42 as P1, per AVX drawing.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C60",
+    "model": "SPEC 12pF C0G",
+    "value": "12pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C61",
+    "model": "SPEC 12pF C0G",
+    "value": "12pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C62",
+    "model": "SPEC 12pF C0G",
+    "value": "12pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "C63",
+    "model": "SPEC 12pF C0G",
+    "value": "12pF C0G",
+    "supplier": "",
+    "footprint": "C0402",
+    "fit": true,
+    "notes": "Nordic reference start value; verify effective CL with final crystal and PCB parasitics.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "D2",
+    "model": "TPD1E10B06DYAR",
+    "value": "",
+    "supplier": "C3712135",
+    "footprint": "SOD-523_L1.2-W0.8-LS1.6-BI",
+    "fit": true,
+    "notes": "Battery-input ESD only; not reverse-polarity or overcharge protection.",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "J2",
+    "model": "排母 1*5P 2.54mm H5.7 直插",
+    "value": "",
+    "supplier": "C2894845",
+    "footprint": "HDR-TH_5P-P2.54-V-F-R1-C5-S2.54",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "J3",
+    "model": "SM05B-GHS-TB(LF)(SN)",
+    "value": "",
+    "supplier": "C189896",
+    "footprint": "CONN-SMD_5P-P1.25_SM05B-GHS-TB-LF-SN",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "J4",
+    "model": "SM02B-GHS-TB(LF)(SN)",
+    "value": "",
+    "supplier": "",
+    "footprint": "JST_GH_SM02B_BATTERY",
+    "fit": true,
+    "notes": "Protected 1S Li-ion, nominal 3.7 V, 4.2 V maximum. External charger only.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "L1",
+    "model": "LPS3015-152MRC",
+    "value": "1.5uH",
+    "supplier": "",
+    "footprint": "LPS3015_LOCAL",
+    "fit": true,
+    "notes": "Verify exact land pattern; Isat must exceed worst-case peak current including startup, target >=1.5 A.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "L40",
+    "model": "SPEC 4.7nH RF",
+    "value": "4.7nH RF",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "Nordic position L1; high-Q RF inductor, 0402.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "L41",
+    "model": "SPEC 2.2nH RF",
+    "value": "2.2nH RF",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "Nordic position L5; output is 50-ohm reference plane.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "L42",
+    "model": "SPEC 4.7nH RF +/-0.1nH",
+    "value": "4.7nH RF +/-0.1nH",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "AVX P1, initial demo-board matching value only.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "LED1",
+    "model": "GL0603UR01",
+    "value": "",
+    "supplier": "C51933292",
+    "footprint": "LED0603-FD",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R1",
+    "model": "PTFR0805B1K00V9",
+    "value": "1kΩ",
+    "supplier": "C19688529",
+    "footprint": "R0805",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R2",
+    "model": "PTFR0805B1K00V9",
+    "value": "1kΩ",
+    "supplier": "C19688529",
+    "footprint": "R0805",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R3",
+    "model": "FRC0402F1000TS",
+    "value": "100Ω",
+    "supplier": "C2906860",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R4",
+    "model": "FRC0402F1000TS",
+    "value": "100Ω",
+    "supplier": "C2906860",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R5",
+    "model": "FRC0402F1000TS",
+    "value": "100Ω",
+    "supplier": "C2906860",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R6",
+    "model": "FRC0402F1000TS",
+    "value": "100Ω",
+    "supplier": "C2906860",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R7",
+    "model": "FRC0402F1002TS",
+    "value": "10kΩ",
+    "supplier": "C2906861",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R8",
+    "model": "FRC0402F1002TS",
+    "value": "10kΩ",
+    "supplier": "C2906861",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R11",
+    "model": "FRC0402F1002TS",
+    "value": "10kΩ",
+    "supplier": "C2906861",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R20",
+    "model": "FRC0402F2201TS",
+    "value": "2.2kΩ",
+    "supplier": "C2906865",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "R30",
+    "model": "SPEC 620k 0.1%",
+    "value": "620k 0.1%",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R31",
+    "model": "SPEC 100k 0.1%",
+    "value": "100k 0.1%",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R32",
+    "model": "SPEC 1M 1%",
+    "value": "1M 1%",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R33",
+    "model": "SPEC 1M 1%",
+    "value": "1M 1%",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R42",
+    "model": "SPEC 0R",
+    "value": "0R",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "AVX S1. Antenna-side tuning, not Nordic radio matching.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R43",
+    "model": "SPEC 0R",
+    "value": "0R",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": true,
+    "notes": "AVX distributed shorting position R1; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R44",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R2; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R45",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R3; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R46",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R4; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R47",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R5; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R48",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R6; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R49",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R7; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "R50",
+    "model": "SPEC DNP tuning",
+    "value": "DNP tuning",
+    "supplier": "",
+    "footprint": "R0402",
+    "fit": false,
+    "notes": "AVX distributed shorting position R8; NOT a lumped shunt next to feed. Fixed copper path length is part of antenna.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "SW1",
+    "model": "JS102011SAQN",
+    "value": "",
+    "supplier": "",
+    "footprint": "CK_JS102011SAQN_LOCAL",
+    "fit": true,
+    "notes": "SPDT common pin 2. Pin 3 open. Metal mounting pads remain isolated.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "U1",
+    "model": "ADS122S14IRTER",
+    "value": "",
+    "supplier": "C53283827",
+    "footprint": "VQFN-16_L3.0-W3.0-P0.50-BL-EP1.7",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "U2",
+    "model": "ICM-45686",
+    "value": "",
+    "supplier": "C22459454",
+    "footprint": "LGA-14_L3.0-W2.5-P0.50-TL",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "U3",
+    "model": "nRF52840-QIAA-R",
+    "value": "",
+    "supplier": "",
+    "footprint": "Nordic_AQFN73_7x7_LOCAL",
+    "fit": true,
+    "notes": "Normal VDD LDO mode (reference configuration 6); DCDCEN=0 and DCDCEN0=0. VBUS=GND, VDDH=VDD. Build F or later preferred.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "U4",
+    "model": "TPS7A2033PDBVR",
+    "value": "",
+    "supplier": "C2862740",
+    "footprint": "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+    "fit": true,
+    "notes": "",
+    "origin": "v3.5 / PCB3"
+  },
+  {
+    "reference": "U6",
+    "model": "TPS63030DSKR",
+    "value": "",
+    "supplier": "",
+    "footprint": "TI_DSK0010A_WSON10_2.5x2.5",
+    "fit": true,
+    "notes": "PS/SYNC high: forced PWM. EP/PGND/GND common ground; compact switching loop.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "Y1",
+    "model": "ABM11W-32.0000MHZ-8-B1U-T3",
+    "value": "",
+    "supplier": "",
+    "footprint": "ABRACON_ABM11W_2016",
+    "fit": true,
+    "notes": "32 MHz CL8pF, ESR<=50 ohm; +/-10ppm initial, +/-10ppm stability (-20..+70 C). Include aging/load error in 40ppm RF budget.",
+    "origin": "New v5 circuit"
+  },
+  {
+    "reference": "Y2",
+    "model": "ABS07-32.768KHZ-9-1-T",
+    "value": "",
+    "supplier": "",
+    "footprint": "ABRACON_ABS07_3215",
+    "fit": true,
+    "notes": "CL9pF, ESR<=70kohm, +/-10ppm at 25 C. Temperature drift is additional; advertise conservative LF SCA=500ppm until characterized.",
+    "origin": "New v5 circuit"
+  }
+]
