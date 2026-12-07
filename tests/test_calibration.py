@@ -1,16 +1,20 @@
 import binascii
+from contextlib import redirect_stderr, redirect_stdout
 import csv
 from dataclasses import replace
+import errno
+from io import StringIO
 import json
 from pathlib import Path
 import struct
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 from bowcal.bow import BowDecoder, BowSample, BowStream
-from bowcal.calibration import POSITIONS, Recording, parse_args, run_sequence
+from bowcal.calibration import POSITIONS, Recording, main, parse_args, run_sequence
 from bowcal.force import ForceGauge, ProtocolError, UNITS, read_request, response_payload, with_crc
 
 
@@ -173,6 +177,57 @@ class ForceTests(unittest.TestCase):
         self.assertEqual(port.timeout, 0.02)
 
 
+class StartupTests(unittest.TestCase):
+    def run_calibration(self, output):
+        # Paired test devices are injected below; pyserial is not required.
+        serial_modules = {
+            "serial": SimpleNamespace(SerialException=OSError),
+            "serial.tools": SimpleNamespace(list_ports=None),
+        }
+        stderr = StringIO()
+        with (patch.dict("sys.modules", serial_modules), redirect_stderr(stderr),
+              redirect_stdout(StringIO())):
+            status = main(["--bow-port", "bow", "--force-port", "force", "--output", str(output)])
+        return status, stderr.getvalue()
+
+    def test_busy_bow_port_leaves_output_paths_available(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "pairs.csv"
+            busy = OSError(errno.EBUSY, "Device or resource busy")
+            with (patch("bowcal.calibration.open_serial", side_effect=busy),
+                  patch("bowcal.calibration.open_force_gauge") as open_force):
+                status, stderr = self.run_calibration(output)
+
+            self.assertEqual(status, 1)
+            self.assertIn("busy", stderr.lower())
+            self.assertIn("recorder", stderr.lower())
+            self.assertIn("retry", stderr.lower())
+            open_force.assert_not_called()
+            self.assertFalse(output.exists())
+            self.assertFalse(output.with_suffix(".json").exists())
+
+    def test_force_preflight_timeout_closes_resources_without_creating_output_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "pairs.csv"
+            with (patch("bowcal.calibration.open_serial") as open_bow,
+                  patch("bowcal.calibration.open_force_gauge") as open_force,
+                  patch("bowcal.calibration.BowStream") as open_stream):
+                bow = open_stream.return_value.__enter__.return_value
+                force = open_force.return_value.__enter__.return_value
+                force.read.side_effect = TimeoutError("Force gauge response timed out")
+                status, stderr = self.run_calibration(output)
+
+            self.assertEqual(status, 1)
+            self.assertIn("Force gauge response timed out", stderr)
+            self.assertNotIn("remain saved", stderr)
+            bow.nearest.assert_called_once()
+            force.read.assert_called_once()
+            for opened in (open_bow, open_force, open_stream):
+                opened.return_value.__exit__.assert_called_once()
+            self.assertFalse(output.exists())
+            self.assertFalse(output.with_suffix(".json").exists())
+
+
 class SequenceTests(unittest.TestCase):
     def args(self, output, *extra):
         return parse_args(["--bow-port", "bow", "--force-port", "force", "--output", str(output),
@@ -208,6 +263,8 @@ class SequenceTests(unittest.TestCase):
             rows = list(csv.DictReader(output.read_text().splitlines()))
             metadata = json.loads(output.with_suffix(".json").read_text())
             self.assertEqual(len(prompts), 10)
+            self.assertIn("3.25 cm from the frog", prompts[0])
+            self.assertIn("61.75 cm from the frog", prompts[-1])
             self.assertEqual(len(rows), 20)
             self.assertEqual([float(rows[i]["distance_fraction"]) for i in range(0, 20, 2)],
                              [0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95])
@@ -251,10 +308,13 @@ class SequenceTests(unittest.TestCase):
     def test_quit_at_prompt_records_no_samples(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "quit.csv"
+            args = parse_args(["--bow-port", "bow", "--force-port", "force", "--output", str(output)])
+            prompts = []
             with self.assertRaises(KeyboardInterrupt):
                 with Recording(output, {}) as recording:
-                    run_sequence(BowStream(None), None, recording, self.args(output),
-                                 prompt=lambda _: "q", report=lambda _: None)
+                    run_sequence(BowStream(None), None, recording, args,
+                                 prompt=lambda text: prompts.append(text) or "q", report=lambda _: None)
+            self.assertIn("3.05 cm from the frog", prompts[0])
             self.assertEqual(json.loads(output.with_suffix(".json").read_text())["status"], "aborted")
 
     def test_slow_force_transaction_and_reused_bow_sample_fail(self):

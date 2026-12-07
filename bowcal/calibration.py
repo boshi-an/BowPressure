@@ -1,4 +1,4 @@
-"""Operator-guided ten-position calibration and incremental CSV recording."""
+"""Operator-guided bow calibration and fixed-position force recordings."""
 
 from __future__ import annotations
 
@@ -6,6 +6,8 @@ import argparse
 from contextlib import ExitStack, contextmanager
 import csv
 from datetime import datetime, timezone
+import errno
+from itertools import count
 import json
 import math
 from pathlib import Path
@@ -27,6 +29,13 @@ FIELDS = (
     "pair_skew_ms", "force_roundtrip_ms", "bow_packet_hex",
     "force_request_hex", "force_response_hex",
 )
+BRIDGE_PAIR_FIELDS = (
+    "position_cm", "halfbridge_raw24", "halfbridge_mv", "halfbridge_seq",
+    "halfbridge_mcu_read_us", "halfbridge_conversion_start_us", "halfbridge_ready_after_us",
+    "halfbridge_status_hex", "halfbridge_gain", "halfbridge_received_unix_s",
+    "halfbridge_received_monotonic_s", "halfbridge_packet_hex",
+    "bridge_pair_received_monotonic_s", "bridge_read_gap_us",
+)
 
 
 def utc_now() -> str:
@@ -36,29 +45,40 @@ def utc_now() -> str:
 class Recording:
     """Create new files exclusively; preserve accepted rows on abort or error."""
 
-    def __init__(self, output: Path, settings: dict):
+    def __init__(self, output: Path, settings: dict, *, positions=POSITIONS, paired=False,
+                 single_position=False):
         self.output = output
         self.metadata_path = output.with_suffix(".json")
+        self.positions = tuple(positions)
+        self.paired = paired
+        self.single_position = single_position
+        bow_time = "mean H/F host receipt" if paired else "bow host receipt"
+        force_time = ("force frame receipt" if settings.get("force_gauge") == RS_PRO_1113689
+                      else "force request/response midpoint")
         self.metadata = {
-            "schema_version": 1,
+            "schema_version": 2 if paired else 1,
             "started_utc": utc_now(),
             "status": "running",
             "settings": settings,
-            "distance_fractions": POSITIONS,
+            "distance_fractions": self.positions,
             "positions_completed": [],
             "pairs_recorded": 0,
-            "pairing": ("Nearest bow host receipt to force frame receipt"
-                        if settings.get("force_gauge") == RS_PRO_1113689 else
-                        "Nearest bow host receipt to force request/response midpoint"),
+            "pairing": f"Nearest {bow_time} to {force_time}",
         }
         self._stack = ExitStack()
 
-    def __enter__(self):
+    def check_destination(self):
         if self.output.suffix.lower() != ".csv":
             raise ValueError("Output must have a .csv extension")
-        for path in (self.output, self.metadata_path):
+        paths = (self.output, self.metadata_path)
+        if self.single_position:
+            paths += (self.output.with_name(f"{self.output.stem}-response.png"),)
+        for path in paths:
             if path.exists():
                 raise FileExistsError(f"Refusing to overwrite {path}")
+
+    def __enter__(self):
+        self.check_destination()
         self.output.parent.mkdir(parents=True, exist_ok=True)
         try:
             self.csv_file = self._stack.enter_context(
@@ -67,7 +87,8 @@ class Recording:
             self.json_file = self._stack.enter_context(
                 self.metadata_path.open("x", encoding="utf-8")
             )
-            self.writer = csv.DictWriter(self.csv_file, fieldnames=FIELDS)
+            fields = FIELDS + BRIDGE_PAIR_FIELDS if self.paired else FIELDS
+            self.writer = csv.DictWriter(self.csv_file, fieldnames=fields)
             self.writer.writeheader()
             self.csv_file.flush()
             self.checkpoint()
@@ -95,7 +116,7 @@ class Recording:
                     "aborted" if issubclass(exc_type, (KeyboardInterrupt, EOFError)) else "failed"
                 )
                 self.metadata["error"] = str(exc) or exc_type.__name__
-            elif len(self.metadata["positions_completed"]) == len(POSITIONS):
+            elif len(self.metadata["positions_completed"]) == len(self.positions):
                 self.metadata["status"] = "complete"
             else:
                 self.metadata["status"] = "incomplete"
@@ -109,14 +130,17 @@ def run_sequence(bow, gauge, recording: Recording, args, *, prompt=input, report
     """At each position, prompt, settle, then record N fresh force/bow pairs."""
     previous_bow = None
     try:
-        for position_index, fraction in enumerate(POSITIONS, start=1):
-            distance_m = fraction * args.bow_length_m if args.bow_length_m else ""
-            location = f"{fraction:.2f} of bow length ({fraction:.0%}) from the frog"
-            if distance_m != "":
-                location += f", {distance_m * 1000:.1f} mm"
-            report(f"\nPosition {position_index}/{len(POSITIONS)}: {location}.")
+        for position_index, fraction in enumerate(recording.positions, start=1):
+            if recording.single_position:
+                distance_m = 0.0
+                instruction = "Press Enter to start recording (q to stop): "
+            else:
+                distance_m = fraction * args.bow_length_m
+                report(f"\nPosition {position_index}/{len(recording.positions)}.")
+                instruction = (f"Place the contact point {distance_m * 100:.2f} cm from the frog "
+                               f"({fraction:.0%} of the usable hair length), then press Enter to record (q to stop): ")
             while True:
-                answer = prompt("Place the contact point, then press Enter to record (q to stop): ")
+                answer = prompt(instruction)
                 if answer.strip().lower() == "q":
                     raise KeyboardInterrupt("Stopped by operator")
                 if not answer.strip():
@@ -124,9 +148,14 @@ def run_sequence(bow, gauge, recording: Recording, args, *, prompt=input, report
             report(f"Settling for {args.settle_s:g} s...")
             time.sleep(args.settle_s)
             since = time.monotonic()
-            force_values = []
-            report("Recording: slowly increase and decrease force at this fixed position.")
-            for sample_index in range(1, args.samples_per_position + 1):
+            limit = args.samples_per_position
+            force_min, force_max = math.inf, -math.inf
+            motion = "" if recording.single_position else " at this fixed position"
+            report(f"Recording: slowly increase and decrease force{motion}.")
+            if limit is None:
+                report("Press Ctrl+C to stop and save.")
+            sample_indices = count(1) if limit is None else range(1, limit + 1)
+            for sample_index in sample_indices:
                 cycle_started = time.monotonic()
                 force = gauge.read()
                 roundtrip_ms = force.roundtrip_ms
@@ -134,16 +163,18 @@ def run_sequence(bow, gauge, recording: Recording, args, *, prompt=input, report
                     raise TimeoutError(
                         f"Force roundtrip {roundtrip_ms:.1f} ms exceeds {args.max_roundtrip_ms:g} ms"
                     )
-                sample = bow.nearest(force.midpoint, since=since,
-                                     max_skew=args.max_skew_ms / 1000, timeout=args.timeout)
+                matched = bow.nearest(force.midpoint, since=since,
+                                      max_skew=args.max_skew_ms / 1000, timeout=args.timeout)
+                sample = matched.full if recording.paired else matched
                 identity = (sample.epoch, sample.seq)
                 if identity == previous_bow:
                     raise TimeoutError("Bow sample would be reused; check stream or lower --poll-hz")
                 previous_bow = identity
-                skew_ms = (sample.received_monotonic_s - force.midpoint) * 1000
-                recording.append(dict(
+                skew_ms = (matched.received_monotonic_s - force.midpoint) * 1000
+                row = dict(
                     position_index=position_index, sample_index=sample_index,
-                    distance_fraction=f"{fraction:.2f}", distance_m=distance_m,
+                    distance_fraction=fraction if recording.single_position else f"{fraction:.2f}",
+                    distance_m=distance_m,
                     fullbridge_raw24=sample.raw24, fullbridge_mv=sample.millivolts(args.avdd),
                     force_N=force.newtons, force_value=force.value,
                     force_unit=force.unit, force_unit_code=force.unit_code,
@@ -160,19 +191,37 @@ def run_sequence(bow, gauge, recording: Recording, args, *, prompt=input, report
                     pair_skew_ms=skew_ms, force_roundtrip_ms=roundtrip_ms,
                     bow_packet_hex=sample.packet_hex, force_request_hex=force.request_hex,
                     force_response_hex=force.response_hex,
-                ))
-                force_values.append(force.newtons)
-                if sample_index == 1 or sample_index % 10 == 0 or sample_index == args.samples_per_position:
-                    report(f"  {sample_index}/{args.samples_per_position}: "
-                           f"F={force.newtons:+.5f} N, bridge={sample.raw24:+d} counts "
-                           f"({sample.millivolts(args.avdd):+.6f} mV), skew={skew_ms:+.1f} ms")
-                if sample_index < args.samples_per_position:
+                )
+                bridge_reading = f"bridge={sample.raw24:+d} counts ({row['fullbridge_mv']:+.6f} mV)"
+                if recording.paired:
+                    half = matched.half
+                    row.update(
+                        position_cm=distance_m * 100,
+                        halfbridge_raw24=half.raw24, halfbridge_mv=half.millivolts(args.avdd),
+                        halfbridge_seq=half.seq, halfbridge_mcu_read_us=half.mcu_read_us,
+                        halfbridge_conversion_start_us=half.conversion_start_us,
+                        halfbridge_ready_after_us=half.ready_after_us,
+                        halfbridge_status_hex=f"0x{half.status:04X}", halfbridge_gain=half.gain,
+                        halfbridge_received_unix_s=half.received_unix_s,
+                        halfbridge_received_monotonic_s=half.received_monotonic_s,
+                        halfbridge_packet_hex=half.packet_hex,
+                        bridge_pair_received_monotonic_s=matched.received_monotonic_s,
+                        bridge_read_gap_us=(sample.mcu_read_us - half.mcu_read_us) & 0xffffffff,
+                    )
+                    bridge_reading = f"H={row['halfbridge_mv']:+.6f} mV, F={row['fullbridge_mv']:+.6f} mV"
+                recording.append(row)
+                force_min = min(force_min, force.newtons)
+                force_max = max(force_max, force.newtons)
+                if sample_index == 1 or sample_index % 10 == 0 or sample_index == limit:
+                    progress = str(sample_index) if limit is None else f"{sample_index}/{limit}"
+                    report(f"  {progress}: "
+                           f"Force={force.newtons:+.5f} N, {bridge_reading}, skew={skew_ms:+.1f} ms")
+                if sample_index != limit:
                     time.sleep(max(0, 1 / args.poll_hz - (time.monotonic() - cycle_started)))
             recording.metadata["positions_completed"].append(fraction)
             recording.metadata["bow_diagnostics"] = bow.diagnostics()
             recording.checkpoint()
-            report(f"Saved {len(force_values)} pairs; force range "
-                   f"{min(force_values):+.5f} to {max(force_values):+.5f} N.")
+            report(f"Saved {sample_index} pairs; force range {force_min:+.5f} to {force_max:+.5f} N.")
     finally:
         recording.metadata["bow_diagnostics"] = bow.diagnostics()
 
@@ -212,17 +261,24 @@ def force_address(gauge, baud, address):
     return address
 
 
-def parse_args(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_args(argv=None, *, single_position=False):
+    description = ("Record both bow bridges and external force in a single run."
+                   if single_position else "Run the guided ten-position calibration for both bow bridges.")
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--list-ports", action="store_true", help="list serial ports and exit")
     parser.add_argument("--bow-port", help="Bow-v2/v3 USB-TTL serial port")
     parser.add_argument("--force-port", help="force gauge serial port")
-    parser.add_argument("--force-gauge", choices=FORCE_GAUGES, default=DEFAULT_FORCE_GAUGE,
-                        help="external gauge model (default: hp50)")
+    parser.add_argument("--force-gauge", choices=FORCE_GAUGES,
+                        default=RS_PRO_1113689 if single_position else DEFAULT_FORCE_GAUGE,
+                        help="external gauge model (default: %(default)s)")
     parser.add_argument("--bow-baud", type=positive_int, default=3000000)
     parser.add_argument("--force-baud", type=positive_int, default=9600)
     parser.add_argument("--force-address", type=int, help="HP-50 Modbus address (default: 1)")
-    parser.add_argument("--samples-per-position", type=positive_int, default=100)
+    parser.add_argument("--samples" if single_position else "--samples-per-position",
+                        dest="samples_per_position", type=positive_int,
+                        default=None if single_position else 100, metavar="N",
+                        help="stop after N readings (default: record until Ctrl+C)" if single_position else
+                             "force readings to pair per position (default: %(default)s)")
     parser.add_argument("--poll-hz", type=positive_float, default=10.0,
                         help="maximum pair rate (default: 10)")
     parser.add_argument("--settle-s", type=nonnegative_float, default=1.0)
@@ -230,12 +286,14 @@ def parse_args(argv=None):
     parser.add_argument("--max-skew-ms", type=positive_float, default=50.0)
     parser.add_argument("--max-roundtrip-ms", type=positive_float, default=250.0,
                         help="maximum HP-50 Modbus round-trip time")
-    parser.add_argument("--bow-length-m", type=positive_float,
-                        help="usable frog-to-tip length; adds physical distances to prompts/CSV")
+    if not single_position:
+        parser.add_argument("--bow-length-m", type=positive_float, default=0.61,
+                            help="usable frog-to-tip hair length in metres (default: %(default)s)")
     parser.add_argument("--avdd", type=positive_float, default=3.3,
                         help="assumed/measured ADC AVDD for mV conversion (default: 3.3)")
+    prefix = "bridge-force-" if single_position else "calibration-"
     parser.add_argument("--output", type=Path, default=Path("recordings") / (
-        "calibration-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".csv"
+        prefix + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".csv"
     ))
     args = parser.parse_args(argv)
     if args.list_ports:
@@ -277,8 +335,8 @@ def open_force_gauge(serial_module, name, gauge, baud, address, timeout):
             yield ForceGauge(port, address, timeout)
 
 
-def main(argv=None) -> int:
-    args = parse_args(argv)
+def main(argv=None, *, single_position=False) -> int:
+    args = parse_args(argv, single_position=single_position)
     try:
         import serial
         from serial.tools import list_ports
@@ -291,29 +349,65 @@ def main(argv=None) -> int:
         return 0
     settings = {key: str(value) if isinstance(value, Path) else value
                 for key, value in vars(args).items()}
+    if single_position:
+        settings.update(position_cm=0.0, position_is_placeholder=True)
+    positions = (0.0,) if single_position else POSITIONS
+    recording = Recording(args.output, settings, positions=positions, paired=True,
+                          single_position=single_position)
+    saving = False
+    result = 0
     try:
-        with Recording(args.output, settings) as recording:
-            with ExitStack() as stack:
-                bow_port = stack.enter_context(open_serial(serial, args.bow_port, args.bow_baud, args.timeout))
-                gauge = stack.enter_context(open_force_gauge(serial, args.force_port, args.force_gauge,
-                                                             args.force_baud, args.force_address, args.timeout))
-                bow = stack.enter_context(BowStream(bow_port))
-                print(f"Saving pairs to {args.output.resolve()}")
-                mode = "normal measurement mode" if args.force_gauge == RS_PRO_1113689 else "live/track mode"
-                print(f"Use {mode} on the force gauge, zero it unloaded, and keep bow tension fixed.")
-                print("Positions are fractions of usable bow length: 0 = frog, 1 = tip.")
-                now = time.monotonic()
-                bow.nearest(now, since=now, max_skew=args.timeout, timeout=args.timeout)
-                preview = gauge.read()
-                print(f"Sensors connected. External force: {preview.newtons:+.5f} N ({preview.unit}).")
+        recording.check_destination()
+        with ExitStack() as stack:
+            bow_port = stack.enter_context(open_serial(serial, args.bow_port, args.bow_baud, args.timeout))
+            gauge = stack.enter_context(open_force_gauge(serial, args.force_port, args.force_gauge,
+                                                         args.force_baud, args.force_address, args.timeout))
+            bow = stack.enter_context(BowStream(bow_port, paired=True))
+            mode = "normal measurement mode" if args.force_gauge == RS_PRO_1113689 else "live/track mode"
+            print(f"Use {mode} on the force gauge, zero it unloaded, and keep bow tension fixed.")
+            now = time.monotonic()
+            bow.nearest(now, since=now, max_skew=args.timeout, timeout=args.timeout)
+            preview = gauge.read()
+            print(f"Sensors connected. External force: {preview.newtons:+.5f} N ({preview.unit}).")
+            stack.enter_context(recording)
+            saving = True
+            print(f"Output file is {args.output.resolve()}")
+            if not single_position:
+                print(f"Using {args.bow_length_m * 100:g} cm of usable bow hair. Measure positions from the frog.")
+            try:
                 run_sequence(bow, gauge, recording, args)
+            except KeyboardInterrupt:
+                if not (single_position and args.samples_per_position is None and
+                        recording.metadata["pairs_recorded"]):
+                    raise
+                recording.metadata["positions_completed"].append(positions[0])
+                recording.metadata["stop_reason"] = "operator"
+                print("\nRecording stopped.")
     except (KeyboardInterrupt, EOFError):
-        print(f"\nCalibration stopped; accepted pairs remain in {args.output}", file=sys.stderr)
-        return 130
+        message = f"Accepted pairs remain in {args.output}." if saving else "Stopped before opening the output."
+        print(f"\nCalibration stopped. {message}", file=sys.stderr)
+        result = 130
     except (OSError, ValueError, RuntimeError, serial.SerialException) as exc:
         print(f"Calibration failed: {exc}", file=sys.stderr)
-        print("Any accepted pairs remain saved; use a new output filename to restart.", file=sys.stderr)
-        return 1
-    print(f"Completed all {len(POSITIONS)} positions; saved "
-          f"{recording.metadata['pairs_recorded']} pairs to {args.output}.")
-    return 0
+        if saving:
+            print("Any accepted pairs remain saved. Use a new output filename to restart.", file=sys.stderr)
+        elif isinstance(exc, OSError) and exc.errno == errno.EBUSY:
+            print("Close the recorder or monitor using the serial port, then retry the same command.",
+                  file=sys.stderr)
+        result = 1
+    count = recording.metadata["pairs_recorded"]
+    if result == 0:
+        if single_position:
+            print(f"Saved {count} paired readings to {args.output}.")
+        else:
+            print(f"Completed all {len(POSITIONS)} positions; saved {count} pairs to {args.output}.")
+    if single_position and count:
+        try:
+            from .bridge_plot import plot_bridge_force
+            plot_path = plot_bridge_force(args.output)
+            print(f"Saved bridge response plot to {plot_path}.")
+        except (ImportError, OSError, ValueError, RuntimeError) as exc:
+            print(f"Could not create the response plot: {exc}. The readings remain in {args.output}.",
+                  file=sys.stderr)
+            result = result or 1
+    return result
