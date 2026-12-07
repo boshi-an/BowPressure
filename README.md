@@ -275,7 +275,8 @@ Press Ctrl+C to close the monitor before calibrating on the same port.
 
 ### Collect calibration data
 
-For a bow with 0.61 m usable length:
+Calibration uses 61 cm of usable hair by default. Use `--bow-length-m` to
+enter your measured usable hair length in metres if it differs.
 
 ```sh
 python calibrate.py \
@@ -286,7 +287,8 @@ python calibrate.py \
 ```
 
 1. Keep bow tension, mounting, and force direction consistent.
-2. Move the contact point to the prompted position and press Enter.
+2. Measure the distance in centimetres from the frog to the contact point,
+   then press Enter.
 3. After the one-second settling period, slowly increase and decrease the force
    while keeping the contact position fixed.
 4. Repeat for all ten positions. Check the printed force range at each position.
@@ -294,13 +296,34 @@ python calibrate.py \
 Each position records 100 pairs by default. Use `--samples-per-position` and
 `--settle-s` to change the collection. `--poll-hz` caps the pairing rate.
 With the RS PRO, the stream also limits the rate.
-For a 0.61 m bow, positions run from 30.5 to 579.5 mm from the frog.
+For 61 cm of usable hair, positions run from 3.05 to 57.95 cm from the frog.
 
-The CSV contains position, full-bridge counts and millivolts, external force in
-newtons, timestamps, and raw packets. The companion JSON records settings and
-run status. The RS PRO pairs readings using host receipt times and leaves the
-force request and round-trip fields blank. Type `q` at a prompt or press Ctrl+C
-to stop and retain collected data. Use a fresh output filename for each run.
+Each CSV row contains the contact position in centimetres, consecutive half- and
+full-bridge readings in counts and millivolts, and external force in newtons.
+The CSV also saves timestamps and raw packets, and the companion JSON records
+settings and run status. The RS PRO pairs readings using host receipt times and
+leaves the force request and round-trip fields blank. Type `q` at a prompt or
+press Ctrl+C to stop and retain collected data. Use a fresh output filename for
+each run.
+
+### Compare both bridges with external force
+
+Use `record_bridge_force.py` to collect both bridge readings and the external
+force in one run. Close the recorder and force monitor before starting.
+
+```sh
+python record_bridge_force.py \
+  --bow-port /dev/cu.BOW_ADAPTER \
+  --force-port /dev/cu.FORCE_ADAPTER \
+  --output recordings/bridge-force.csv
+```
+
+The command defaults to the RS PRO 111-3689. Use `--force-gauge hp50` for the
+Aidebao HP-50. Press Enter to start, then slowly vary the applied force.
+Press Ctrl+C to finish and save. Use `--samples N` for a fixed-size capture.
+Each CSV row pairs one gauge reading with consecutive half- and full-bridge ADC
+conversions using host receipt timing. A response PNG plots each bridge in mV
+against force in N. Position fields are set to `0` as placeholders.
 
 ### Plot recorded points
 
@@ -316,6 +339,7 @@ full-bridge reading (mV). Saves `<input-stem>-3d.png`; `--show` opens the plot.
 ```sh
 python fit_calibration.py recordings/bow1/bow-calibration.csv --show
 python fit_calibration.py recordings/bow1/bow-calibration.csv --model bilinear --show
+python fit_calibration.py recordings/bow6/bow-calibration.csv --model dual-bridge --show
 ```
 
 Here `x` is external force (N), `y` is bowing fraction, and `z` is full-bridge
@@ -325,14 +349,18 @@ reading (mV).
 | --- | --- | --- |
 | `simple` (default) | `z = a*x*y + c` | `<input-stem>-fit` |
 | `bilinear` | `z = a*x*y + b*x + c*y + d` | `<input-stem>-fit-bilinear` |
+| `dual-bridge` | Fits H and F jointly from force and force × bowing fraction | `<input-stem>-fit-dual-bridge` |
 
-Both models use least squares and exclude rows where external force equals zero.
+The fits use least squares and exclude rows where external force equals zero.
 The JSON saves coefficients and fit metrics: RMSE, MAE, maximum absolute error,
-and R². The PNG overlays the fitted surface and the measured points used for
-fitting.
+and R². The simple and bilinear plots overlay the fitted surface and the measured points.
+The dual-bridge plot shows measured and fitted H versus F at each distance.
+Its coefficients can also recover force and contact fraction from both bridges.
+Position is unreliable near zero force. Use the calibration for the same bow.
 
-With `--show`, left-drag to rotate, middle-drag to pan, and right-drag to zoom.
-Keep toolbar Pan/Zoom modes off while rotating. Close the window to finish.
+With `--show`, use left-drag to rotate the 3D plots, middle-drag to pan, and
+right-drag to zoom. Keep toolbar Pan/Zoom modes off while rotating. Close the
+window to finish.
 
 Use `--bow-units raw24` for ADC counts, `--output` for the fit JSON path, and
 `--plot-output` for the fitted plot path. Run any script with `--help` for options.

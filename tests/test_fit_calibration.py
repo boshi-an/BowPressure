@@ -4,10 +4,63 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from fit_calibration import fit_model, load_samples, main, predict, equation
+from fit_calibration import (equation, fit_model, infer_dual_bridge, load_samples, main,
+                             predict, predict_dual_bridge)
 
 
 class FitTests(unittest.TestCase):
+    def dual_samples(self, positions=(0.1, 0.5, 0.9)):
+        return [(force, fraction, 2 * force - force * fraction + 4,
+                 0.5 * force + 3 * force * fraction - 5)
+                for force in (-1, -2, -3) for fraction in positions]
+
+    def test_dual_bridge_fit_and_inversion(self):
+        import numpy as np
+
+        result = fit_model(self.dual_samples(), "dual-bridge")
+        np.testing.assert_allclose(result["matrix"], [[2, -1], [0.5, 3]])
+        np.testing.assert_allclose(result["offsets"], [4, -5])
+        force, fraction = np.array([-1, -2]), 0.5
+        readings = predict(result, force, fraction)
+        expected = (force, force * fraction)
+        np.testing.assert_allclose(infer_dual_bridge(result, *readings), expected)
+        residuals = predict_dual_bridge(result, force, fraction, include_offsets=False)
+        np.testing.assert_allclose(infer_dual_bridge(result, *residuals, compensated=True), expected)
+        self.assertEqual(result["validation"]["positions_evaluated"], 3)
+        self.assertEqual(result["validation"]["samples_evaluated"], 9)
+        self.assertAlmostEqual(result["validation"]["force_errors_N"]["rmse"], 0)
+
+    def test_dual_bridge_unidentifiable_fit_and_validation(self):
+        with self.assertRaisesRegex(ValueError, "vary force and bowing fraction"):
+            fit_model(self.dual_samples((0.5,)), "dual-bridge")
+        with self.assertRaisesRegex(ValueError, "responses are too similar"):
+            fit_model([(x, y, h, 1 + 2*h) for x, y, h, _ in self.dual_samples()], "dual-bridge")
+        result = fit_model(self.dual_samples((0.1, 0.9)), "dual-bridge")
+        self.assertEqual(result["validation"]["positions_unavailable"], [0.1, 0.9])
+        self.assertIsNone(result["validation"]["force_errors_N"])
+
+    def test_dual_bridge_cli_reads_both_bridges_and_keeps_default_model(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "calibration.csv"
+            rows = ["force_N,distance_fraction,halfbridge_raw24,fullbridge_raw24",
+                    "0,0.5,999,999", "-1,0.4,nan,10", "1,1.2,100,200"]
+            rows += [f"{x},{y},{h*100},{f*100}" for x, y, h, f in self.dual_samples()]
+            path.write_text("\n".join(rows) + "\n")
+            simple_output = path.with_name("calibration-fit.json")
+            simple_output.write_text("keep existing simple fit")
+            with patch("sys.stdout"), patch("fit_calibration.plot_fit") as plot:
+                self.assertEqual(main([str(path), "--model", "dual-bridge", "--bow-units", "raw24", "--show"]), 0)
+            result = json.loads(path.with_name("calibration-fit-dual-bridge.json").read_text())
+            self.assertEqual(result["matrix_rows"], ["halfbridge", "fullbridge"])
+            self.assertEqual(result["columns"]["halfbridge"], "halfbridge_raw24")
+            self.assertEqual(result["units"]["matrix"], "ADC counts/N")
+            self.assertEqual(result["samples_used"], 9)
+            self.assertEqual(result["zero_force_excluded"], 1)
+            self.assertEqual(result["invalid_rows_excluded"], 2)
+            self.assertTrue(plot.call_args.kwargs["show"])
+            self.assertEqual(plot.call_args.args[2], path.with_name("calibration-fit-dual-bridge.png"))
+            self.assertEqual(simple_output.read_text(), "keep existing simple fit")
+
     def test_bilinear_coefficients_and_prediction(self):
         samples = [(x, y, 2.5*x*y - 0.7*x + 1.2*y - 3)
                    for x in (1, 2, 5) for y in (0.05, 0.45, 0.95)]
